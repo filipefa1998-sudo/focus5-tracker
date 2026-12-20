@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Focus 5 Master Tracker - Riverton 24th Ward</title>
+    <title>The One — Riverton 24th Tongan Ward</title>
 
     <!-- PWA / home-screen app icon -->
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json?v=3">
     <meta name="theme-color" content="#F8F5EE">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
-    <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+    <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png?v=3">
+    <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Focus 5">
+    <meta name="apple-mobile-web-app-title" content="The One">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -697,7 +697,7 @@
 
         const T = {
             // Header
-            'Focus Five Tracker': { to: 'Muimui ʻi he Nima' },
+            'The One': { to: 'Ko e Tokotaha' },
             // Tabs
             'Friends': { to: 'Kaungāmeʻa' },
             'Returning': { to: 'Kau Foki Mai' },
@@ -1480,7 +1480,7 @@
                 if (changed) {
                     backupBeforeMigration(raw);
                     saveNow();
-                    console.info('Focus Five data updated to schema v2 (Love · Share · Invite).');
+                    console.info('The One data updated to schema v2 (Love · Share · Invite).');
                 }
             }
             softRender();
@@ -2144,7 +2144,7 @@
                     <table><tr><th style="width:34%">Person / item</th><th style="width:26%">Who</th><th style="width:18%">By when</th><th>Notes</th></tr>
                     ${Array(5).fill('<tr><td style="height:26px"></td><td></td><td></td><td></td></tr>').join('')}</table></div>
 
-                <div class="foot">Riverton 24th Tongan Ward · Focus Five Tracker · Confidential — for ward council use</div>
+                <div class="foot">Riverton 24th Tongan Ward · The One · Confidential — for ward council use</div>
             </div>`;
         }
 
@@ -2800,8 +2800,9 @@
                                     Riverton 24th Tongan Ward
                                 </h1>
                                 <h2 class="text-base md:text-xl lg:text-2xl mt-1" style="color:var(--ss-gold-deep);font-weight:500;letter-spacing:.16em;text-transform:uppercase;">
-                                    Focus Five Tracker
+                                    ${t2('Ko e Tokotaha','The One')}
                                 </h2>
+                                <p style="margin-top:6px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:14px;color:var(--ss-muted);">“Go after that which is lost, until he find it.” — Luke 15:4</p>
                             </div>
 
                             <!-- Ngatu band -->
@@ -2810,7 +2811,7 @@
                             <!-- Top bar: utilities -->
                             <div class="ss-sticky flex gap-3 mb-4 flex-wrap items-center justify-between">
                                 <div class="hidden md:block" style="font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--ss-muted);font-size:13px;">
-                                    ${t2('Muimui ʻi he Nima','Focus Five')}
+                                    ${t2('Ko e Tokotaha · Luke 15:4','The One · Luke 15:4')}
                                 </div>
                                 <div class="flex gap-2 flex-wrap items-center">
                                     ${syncIndicatorHTML()}
@@ -6464,7 +6465,7 @@
                 ${exps.length ? `<div class="sec"><h3>✨ Experiences Shared <span class="n">${exps.length}</span></h3>
                     ${exps.map(x => `<div style="border-left:3px solid #e3d6b3;padding:3px 0 3px 9px;margin:0 0 6px;">${esc(x.text)} <span style="color:#888;font-size:11px;">— ${fs(x.date)}${x.who ? ', ' + esc(x.who) : ''}</span></div>`).join('')}</div>` : ''}
 
-                <div class="sec"><h3>🎯 Focus Five — Coordination <span class="n">${focus.length}</span></h3>
+                <div class="sec"><h3>🐑 The One — Coordination <span class="n">${focus.length}</span></h3>
                 ${focus.length ? `<table><tr><th style="width:18%">Person</th><th style="width:14%">Next ordinance</th><th>Activity or commitment this week</th><th style="width:14%">Who helps</th><th style="width:14%">Who follows up</th><th style="width:9%">By</th></tr>
                     ${HUD_CATS.map(c => {
                         const rows = focus.filter(f => (f.cat || 'taught') === c.k);
@@ -6473,7 +6474,7 @@
                             rows.map(f => `<tr><td><b>${esc(f.name)}</b></td><td>${esc(f.nextOrd||'') || blank}</td><td>${nl(f.plan) || blank}</td>
                                 <td>${esc(f.helper||'') || blank}</td><td>${esc(f.followUp||'') || (f.org ? esc(f.org) : '<span class="tag red">Unassigned</span>')}</td><td>${fs(f.date)}</td></tr>`).join('');
                     }).join('')}</table>`
-                    : '<div class="empty">No one on the Focus Five list.</div>'}</div>
+                    : '<div class="empty">No one on The One list yet.</div>'}</div>
 
                 <div class="sec"><h3>🤝 Encouraging the Ward to Love, Share &amp; Invite <span class="n">${enc.length}</span></h3>
                 ${enc.length ? `<table><tr><th style="width:32%">This week we will…</th><th>What it looks like</th><th style="width:22%">Owner</th></tr>
@@ -6807,13 +6808,13 @@
                 const list = [...(state.huddles||[])].map(normHud).sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.createdAt||0)-(a.createdAt||0));
                 return `<div class="ss-panel">${head}${switcher}
                     <button class="ss-btn primary" onclick="hudNew()" style="width:100%;justify-content:center;font-size:15px;padding:14px;">＋ ${t2('Huddle Foʻou','New Huddle')}</button>
-                    <p style="font-size:12.5px;color:var(--ss-muted);margin:8px 2px 16px;">${t2('ʻE fakafonu ʻe ia ʻa e lisi Focus Five mo e kau kau ki he pole mei he ʻappí.','Follows the Church’s weekly coordination agenda. Starts pre-filled with friends, returning members, new members, and everyone in a challenge.')}</p>
+                    <p style="font-size:12.5px;color:var(--ss-muted);margin:8px 2px 16px;">${t2('ʻE fakafonu ʻe ia ʻa e lisi Ko e Tokotaha mo e kau kau ki he pole mei he ʻappí.','Follows the Church’s weekly coordination agenda. Starts pre-filled with friends, returning members, new members, and everyone in a challenge.')}</p>
                     ${list.length ? `<div style="display:grid;gap:10px;">${list.map(x => {
                         const att = x.attendees.filter(a => a.name).length, ch = HUD_CH.reduce((s,[k]) => s + x.challenges[k].length, 0);
                         return `<div class="hud-item">
                             <div style="flex:1;min-width:180px;cursor:pointer;" onclick="hudOpen('${x.id}')">
                                 <div style="font-weight:800;color:var(--ss-ink);">📅 ${x.date ? parseLocalDate(x.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}) : '—'}</div>
-                                <div style="font-size:12px;color:var(--ss-muted);margin-top:2px;">👥 ${att} ${t2('naʻe ʻi ai','attended')} · 🎯 ${x.focus.length} Focus Five · 🤝 ${ENCOURAGE_IDEAS.filter(e => x.encourage[e.id]?.on).length} ${t2('founga','ideas')} · 🏁 ${ch} ${t2('pole','in challenges')}</div>
+                                <div style="font-size:12px;color:var(--ss-muted);margin-top:2px;">👥 ${att} ${t2('naʻe ʻi ai','attended')} · 🐑 ${x.focus.length} The One · 🤝 ${ENCOURAGE_IDEAS.filter(e => x.encourage[e.id]?.on).length} ${t2('founga','ideas')} · 🏁 ${ch} ${t2('pole','in challenges')}</div>
                             </div>
                             <div class="flex gap-2 flex-wrap">
                                 <button class="ab-mini" onclick="hudOpen('${x.id}')">✏️ ${t2('Liliu','Open')}</button>
@@ -6861,7 +6862,7 @@
                 ${ex.length ? `<div style="display:grid;gap:6px;">${ex.map(x => `<div class="praynote" style="text-align:left;">${LANE[x.lane]?.emoji || '✨'} ${esc(x.text)} <span style="opacity:.7;">— ${fmtNice(x.date)}${x.who ? ', ' + esc(x.who) : ''}</span></div>`).join('')}</div>`
                     : `<div class="praynote">${t2('ʻIkai ha aʻusia. Tānaki ʻi he tapa ʻUike Ni.','None yet — add them on the This Week tab (“Share an Experience”).')}</div>`}`; })()}
 
-                <div class="ss-blockhead"><h3>🎯 Focus Five — ${t2('Fakatahataha Fakafaifekau','Weekly Coordination')}</h3><span class="en">${t2('Tokotaha · Ouau hoko · Ngāue ʻo e uike · Ko hai ʻe tokoni · Ko hai ʻe muimui','Person · Next ordinance · Activity this week · Who helps · Who follows up')}</span></div>
+                <div class="ss-blockhead"><h3>🐑 ${t2('Ko e Tokotaha','The One')} — ${t2('Fakatahataha Fakafaifekau','Weekly Coordination')}</h3><span class="en">${t2('Tokotaha · Ouau hoko · Ngāue ʻo e uike · Ko hai ʻe tokoni · Ko hai ʻe muimui','Person · Next ordinance · Activity this week · Who helps · Who follows up')}</span></div>
                 <div class="flex gap-2 flex-wrap mb-3">
                     <button class="ab-mini" style="padding:8px 12px;" onclick="hudFocusSync()">↻ ${t2('Tānaki mei he Tracker','Add missing from tracker')}</button>
                     <button class="ab-mini" style="padding:8px 12px;border-color:var(--ss-sage);color:var(--ss-sage);" onclick="hudPush()">➡️ ${t2('ʻAve ki he Uike Ni','Send plans to This Week')}</button>
