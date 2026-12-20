@@ -579,6 +579,55 @@
         html[data-theme="light"] [class~="text-white"] :is(h1,h2,h3,h4){ color:#fff!important; }
         html[data-theme="light"] [class~="bg-white/20"]{ background-color:rgba(255,255,255,.14)!important; }
         html[data-theme="light"] [class~="bg-amber-400/20"]{ background-color:rgba(0,0,0,.18)!important; }
+
+        /* ── v3: goal bar · nudges · referrals · ward missionary follow-through · WML Corner · More menu ── */
+        .gb{ background:var(--ss-surface); border:1px solid var(--ss-line); border-radius:16px; padding:12px 16px; margin:0 0 14px; box-shadow:0 8px 24px rgba(120,95,40,.08); }
+        .gb-empty{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:13.5px; color:var(--ss-ink-soft); }
+        .gb-top{ display:flex; align-items:center; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; }
+        .gb-title{ font-family:'Fraunces',Georgia,serif; font-size:18px; font-weight:600; color:var(--ss-ink); }
+        .gb-title b{ color:var(--ss-gold-deep); }
+        .gb-stats{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; font-size:12.5px; color:var(--ss-ink-soft); font-weight:700; }
+        .gb-stats b{ color:var(--ss-ink); font-size:14px; }
+        .gb-stats .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:1px; }
+        .gb-edit{ background:transparent; border:1px solid var(--ss-line-2); border-radius:8px; padding:2px 7px; cursor:pointer; font-size:12px; }
+        .gb-track{ display:flex; height:12px; border-radius:999px; overflow:hidden; background:var(--ss-surface-2); border:1px solid var(--ss-line-2); margin-top:9px; }
+        .gb-track i{ display:block; height:100%; background:linear-gradient(90deg,#D9B968,#C29B45); }
+        .gb-track i.d{ background:repeating-linear-gradient(45deg,#6E86C6 0 6px,#8EA2D6 6px 12px); opacity:.75; }
+        .gb-foot{ display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px; font-size:12px; color:var(--ss-muted); font-weight:700; }
+        .gb-foot b{ color:var(--ss-ink); }
+        .gb-link{ background:transparent; border:0; color:var(--ss-gold-deep); font-weight:800; font-size:12px; cursor:pointer; padding:0; }
+        .nudge{ background:linear-gradient(135deg,rgba(95,194,168,.16),rgba(95,194,168,.06)); border:1px solid rgba(95,194,168,.55); border-left:5px solid #5FC2A8; border-radius:14px; padding:12px 14px; margin:0 0 14px; }
+        .nudge .nh{ font-weight:900; color:var(--ss-ink); font-size:14.5px; } .nudge .nh span{ font-weight:700; color:var(--ss-muted); font-size:12px; }
+        .nudge .nb{ margin-top:5px; font-size:13.5px; color:var(--ss-ink); } .nudge .nf{ margin-top:4px; font-size:12px; color:var(--ss-muted); }
+        .ref-new{ display:inline-block; margin-left:6px; padding:2px 9px; border-radius:999px; background:#C8505F; color:#fff; font-size:11px; letter-spacing:0; text-transform:none; }
+        .ref-tag{ display:inline-block; padding:1px 8px; border-radius:999px; background:var(--ss-gold-wash); color:var(--ss-gold-deep); font-size:11px; font-weight:800; }
+        .ref-list{ margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+        .ref-row{ display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:12px; background:var(--ss-surface-2); border:1px solid var(--ss-line-2); flex-wrap:wrap; }
+        .ref-row .sub{ font-size:12.5px; color:var(--ss-muted); margin-top:1px; }
+        .wms{ margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+        .wms-row{ display:grid; grid-template-columns:minmax(110px,1.3fr) minmax(90px,1fr) 1.3fr auto; align-items:center; gap:10px; font-size:13px; color:var(--ss-ink); }
+        .wms-row .nm{ font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .wms-row .pp{ font-size:12px; color:var(--ss-muted); font-weight:700; }
+        .wms-row .tr{ height:8px; border-radius:99px; background:var(--ss-line-2); overflow:hidden; } .wms-row .tr i{ display:block; height:100%; border-radius:99px; }
+        .wms-row b{ font-size:12.5px; color:var(--ss-ink-soft); min-width:38px; text-align:right; }
+        @media(max-width:560px){ .wms-row{ grid-template-columns:1fr auto; } .wms-row .pp, .wms-row .tr{ grid-column:1 / -1; } }
+        .wms-note{ margin-top:10px; font-size:12.5px; color:var(--ss-ink-soft); background:var(--ss-gold-wash); border-radius:10px; padding:8px 10px; }
+        .wk-rel{ width:100%; margin-top:4px; background:transparent; border:0; border-bottom:1px dashed var(--ss-line-2); font-size:12.5px; color:var(--ss-ink-soft); padding:2px 0 3px; font-style:italic; }
+        .wk-rel:focus{ outline:none; border-bottom-color:var(--ss-gold); }
+        .wml{ background:var(--ss-surface-2); border:1px solid var(--ss-line); border-radius:16px; padding:14px; }
+        .wml-sug{ background:var(--ss-surface); border:1px solid var(--ss-line-2); border-left:5px solid var(--ss-gold); border-radius:12px; padding:12px 14px; }
+        .wml-t{ font-family:'Fraunces',Georgia,serif; font-size:19px; font-weight:600; color:var(--ss-ink); margin-top:2px; }
+        .wml-steps{ margin:8px 0 8px 20px; list-style:decimal; font-size:13.5px; color:var(--ss-ink); } .wml-steps li{ margin:2px 0; }
+        .wml-mini{ display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--ss-muted); font-weight:700; margin:10px 0; } .wml-mini b{ color:var(--ss-ink); }
+        .wml .wk-hero{ box-shadow:none; }
+        details.more-menu{ position:relative; }
+        details.more-menu > summary{ list-style:none; cursor:pointer; } details.more-menu > summary::-webkit-details-marker{ display:none; }
+        .mm-pop{ position:absolute; right:0; top:calc(100% + 6px); z-index:60; min-width:240px; background:var(--ss-surface); border:1px solid var(--ss-line); border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.25); padding:6px; display:flex; flex-direction:column; }
+        .mm-pop button, .mm-pop label{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:10px; background:transparent; border:0; color:var(--ss-ink); font-weight:700; font-size:13.5px; cursor:pointer; font-family:'Manrope',sans-serif; }
+        .mm-pop button:hover, .mm-pop label:hover{ background:var(--ss-gold-wash); }
+        .mm-pop hr{ border:0; border-top:1px solid var(--ss-line-2); margin:4px 6px; }
+        .ref-cta{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:var(--ss-surface); border:1px solid var(--ss-line); border-radius:14px; padding:12px 14px; }
+        .ss-sticky{ overflow:visible; }   /* lets the ⋯ More menu drop down below the toolbar */
+        .ref-row > .min-w-0{ min-width:190px; }
     </style>
     <script>
         /* Temple (light) palette is the default; the navy "evening" palette is opt-in. Applied before paint. */
@@ -1406,6 +1455,7 @@
             if (raw && raw.lastSaved && raw.lastSaved === _lastWriteStamp) return;
             // A local edit is queued to save — don't let an older copy clobber it.
             if (_saveTimer) return;
+            state.lastSynced = Date.now();
             if (raw) {
                 const { data, changed } = migrateData(raw);
                 state.friends = data.friends || state.friends;
@@ -1509,7 +1559,8 @@
 
         function syncIndicatorHTML() {
             let txt, dot;
-            if (state.syncing) { txt = currentLang==='to'?'Tauhi…':'Saving…'; dot = '#f6dfa6'; }
+            if (state.everOnline && state.online === false) { txt = currentLang==='to'?'ʻIkai ha ʻinitaneti — ʻe tauhi ʻamui':'Offline — will save when back online'; dot = '#e891a0'; }
+            else if (state.syncing) { txt = currentLang==='to'?'Tauhi…':'Saving…'; dot = '#f6dfa6'; }
             else if (state.lastSynced) {
                 const d = new Date(state.lastSynced);
                 const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -2763,15 +2814,24 @@
                                 </div>
                                 <div class="flex gap-2 flex-wrap items-center">
                                     ${syncIndicatorHTML()}
-                                    <button onclick="toggleEditMode()" class="iconbtn ${editMode ? 'gold' : ''}" title="${editMode ? (currentLang==='to'?'Tāpuni ʻa e liliu fotó':'Lock photo editing') : (currentLang==='to'?'Fakaava ʻa e liliu fotó':'Unlock photo editing')}">${editMode ? '🔓' : '🔒'} <span class="hidden sm:inline">${currentLang==='to'?'Foto':'Photos'}</span></button>
                                     <button onclick="toggleLanguage()" class="iconbtn" title="${currentLang === 'to' ? 'Switch to English' : 'Liliu ki he Lea Faka Tonga'}">🇹🇴 ${currentLang === 'to' ? 'English' : 'Lea Faka Tonga'}</button>
                                     <button onclick="saveNowClick()" class="iconbtn gold" title="${t('Save')}">💾 <span class="hidden sm:inline">${t('Save')}</span></button>
-                                    <button onclick="showWardCouncilReport()" class="iconbtn" title="${t('Ward Council Report')}">📋</button>
                                     <a href="guide.html" target="_blank" rel="noopener" class="iconbtn" title="${t2('Tohi Fakahinohino','User Guide')}">📖 <span class="hidden sm:inline">${t2('Tohi','Guide')}</span></a>
                                     <a href="presentation.html" target="_blank" rel="noopener" class="iconbtn" title="${t2('Fakaʻaliʻali','Presentation')}">🎬 <span class="hidden sm:inline">${t2('Fakaʻaliʻali','Present')}</span></a>
-                                    <button onclick="toggleTheme()" class="iconbtn" title="${t('Toggle theme')}">${currentThemeIsLight() ? '🌙' : '☀️'}</button>
-                                    <button onclick="exportData()" class="iconbtn" title="${t('Export')}">📥</button>
-                                    <label class="iconbtn cursor-pointer" title="${t('Import')}">📤<input type="file" accept=".json" onchange="importData(event)" class="hidden" /></label>
+                                    <details class="more-menu">
+                                        <summary class="iconbtn" title="${t2('Lahi ange','More')}">⋯ <span class="hidden sm:inline">${t2('Lahi ange','More')}</span></summary>
+                                        <div class="mm-pop">
+                                            <button onclick="closeMore();showWardCouncilReport()">📋 ${t('Ward Council Report')}</button>
+                                            <button onclick="closeMore();openReferral()">📥 ${t2('Fakahū ha kaungāmeʻa','Refer a friend')}</button>
+                                            <button onclick="closeMore();shareReferralLink()">📱 ${t2('Vahevahe ʻa e link fakahū','Share the referral link')}</button>
+                                            <hr>
+                                            <button onclick="closeMore();toggleEditMode()">${editMode ? '🔓 ' + t2('Loka ʻa e foto','Lock photo editing') : '🔒 ' + t2('Liliu ʻa e foto','Change photos (code)')}</button>
+                                            <button onclick="closeMore();toggleTheme()">${currentThemeIsLight() ? '🌙 ' + t2('Fakapoʻuli','Dark look') : '☀️ ' + t2('Maama','Light look')}</button>
+                                            <hr>
+                                            <button onclick="closeMore();exportData()">⬇️ ${t2('Download ha backup','Download a backup')}</button>
+                                            <label>⬆️ ${t2('Fakafoki mei ha backup','Restore from a backup')}<input type="file" accept=".json" onchange="closeMore();importData(event)" class="hidden" /></label>
+                                        </div>
+                                    </details>
                                 </div>
                             </div>
 
@@ -2788,7 +2848,7 @@
                                     ${tabChip('charts','6','📊', t('Dashboard'))}
                                 </div>
                             </div>
-                            ${state.viewMode !== 'leadership' ? leaderLink() : ''}
+                            ${state.viewMode !== 'leadership' ? goalBarHTML() + leaderLink() : ''}
 
                             ${
                                 state.viewMode === 'tracker' ? renderTracker(currentList)
@@ -2820,6 +2880,7 @@
                     <button onclick="setViewMode('tracker')" class="ab-mini" style="padding:8px 12px;">👥 ${t2('Kaungāmeʻa & Foki Mai','Friends & Returning')}</button>
                 </div>
                 ${v === 'board' ? orgPlansHTML() : weekPlanSectionHTML(state.weekFilter || 'all')}
+                ${v === 'board' ? '' : needsPlanHTML(state.weekFilter || 'all') + referralInboxHTML() + lessonsPanelHTML()}
                 ${v === 'board' ? renderActionBoard() : renderThisWeek()}
                 ${experiencesPanelHTML()}
             </div>`;
@@ -3013,6 +3074,8 @@
                         <span class="e">🐢</span><span class="tx"><b>${t2('Palaimelí','Primary')}</b><small>Turtle Trek ↗</small></span>
                     </a>
                 </div>
+                <div class="ref-cta no-print"><div><div style="font-weight:900;color:var(--ss-ink);">📥 ${t2('ʻOku ʻi ai haʻo kaungāmeʻa?','Know someone who would enjoy church?')}</div><div style="font-size:12.5px;color:var(--ss-muted);">${t2('Fakahū honau hingoa — ʻe muimui ʻa e Taki Faifekau Fakauōtí.','Send their name — the Ward Mission Leader will make sure someone reaches out with love.')}</div></div>
+                    <div class="flex gap-2 flex-wrap"><button class="wk-btn sm gold" onclick="openReferral()">＋ ${t2('Fakahū','Refer a friend')}</button><button class="wk-btn sm" onclick="shareReferralLink()">📱 ${t2('Vahevahe ʻa e link','Share link')}</button></div></div>
                 ${v === 'library' ? renderInviteLibrary() : v === 'bom' ? renderBomChallenge() : v === 'checkin' ? renderCheckin() : renderPromise()}
             </div>`;
         }
@@ -3125,7 +3188,7 @@
                 </div>
                 <div class="mb-2"><button class="wk-btn sm" onclick="state.wkLegendHide=!state.wkLegendHide;render()">${state.wkLegendHide ? '▸ ' + t2('Fakahā ʻa e kī','Show the Love · Share · Invite · Progress key') : '▾ ' + t2('Fufū ʻa e kī','Hide key')}</button></div>
                 ${state.wkLegendHide ? '' : lanesLegendHTML(accentBorder)}
-                ${renderWeeklyPlan(currentList)}
+                ${shareNudgeHTML()}${renderWeeklyPlan(currentList)}
                 ${ideaBankHTML()}`;
             }
 
@@ -3536,12 +3599,6 @@
             m.innerHTML = `<div class="wk-modal">${inner}</div>`;
         }
         window.wkClose = () => { document.getElementById('wkModal')?.remove(); };
-        const whoField = val => `
-            <div class="wk-ml">👤 ${t2('Ko hai te ne fai ʻa e fetuʻutakí?','Who will make the contact?')} <span style="color:var(--ss-red);">*</span></div>
-            <input id="wkWho" class="ss-input" list="wkWhoList" value="${esc(val || '')}" placeholder="${t2('Hingoa','Name')}" oninput="_wkWho(this.value)" />
-            <datalist id="wkWhoList">${wkPocNames().map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist>
-            <div class="flex flex-wrap gap-1.5 mt-2">${wkPocNames().slice(0, 8).map(n => `<button type="button" class="wk-chip" onclick="document.getElementById('wkWho').value=this.dataset.n;_wkWho(this.dataset.n)" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
-        window._wkWho = v => { _wkm.who = v; const w = document.getElementById('wkWho'); if (w) w.classList.remove('wk-need'); };
 
         window.wkOpenPlan = (id, tab, key, day) => { const p = findPerson(id, tab); Object.assign(_wkm, { mode:'new', id, tab, key, day, codes:[], who: p?.poc || '', note: p?.ordFocus || '' }); wkDrawPlan(); };
         const wkKeep = () => { const w = document.getElementById('wkWho'), n = document.getElementById('wkNote'); if (w) _wkm.who = w.value; if (n) _wkm.note = n.value; };
@@ -3569,7 +3626,7 @@
         window.wkSavePlan = () => {
             wkKeep();
             const who = (_wkm.who || '').trim();
-            if (!who) { const w = document.getElementById('wkWho'); w?.classList.add('wk-need'); w?.focus(); showSaveMessage(t2('Fakahū pe ko hai te ne fai','Add who will follow up')); return; }
+            if (!who) { wkNeedWho(); showSaveMessage(t2('Fakahū pe ko hai te ne fai','Add who will follow up')); return; }
             if (!_wkm.codes.length) return;
             wkAddItems(_wkm.id, _wkm.tab, _wkm.key, _wkm.day, _wkm.codes, who, (_wkm.note || '').trim());
             wkClose(); saveToFirebase(); render();
@@ -3622,7 +3679,7 @@
         window.wkSaveItem = () => {
             wkKeep();
             const who = (_wkm.who || '').trim();
-            if (!who) { const w = document.getElementById('wkWho'); w?.classList.add('wk-need'); w?.focus(); return; }
+            if (!who) { wkNeedWho(); return; }
             const p0 = findPerson(_wkm.id, _wkm.tab); const it0 = p0 && (wkData(p0, _wkm.key).items || {})[_wkm.itemId]; if (!it0) return wkClose();
             const st = _wkm.status, newlyDone = st === 'done' && it0.status !== 'done';
             const moves = newlyDone && (it0.code === 'B' || it0.code === 'ACTIVE');
@@ -3674,6 +3731,7 @@
                         <div class="wk-id">
                             <div class="wk-l">${tab === 'friends' ? t2('Hingoa','Friend') : t('Returning')}</div>
                             <input class="wk-name" value="${esc(p.name)}" onchange="updateName(${p.id}, this.value)" />
+                            <input class="wk-rel" value="${esc(p.relation || '')}" placeholder="${t2('ʻOku tau ʻiloʻi fēfē… (hg. ko e ʻofefine ʻo Chloe)','How we know them… (e.g. Chloe’s daughter)')}" onchange="wkSetPerson('${p.id}','${tab}','relation',this.value)" />
                             <div class="flex gap-2 flex-wrap mt-2">
                                 ${tab === 'friends' ? `<select class="wk-sel" onchange="updateCategory(${p.id}, this.value)">
                                     <option value="" ${!p.category ? 'selected' : ''}>${t2('Faʻahinga…','Type…')}</option>
@@ -3690,7 +3748,7 @@
                         </div>
                         <div class="wk-sum">
                             ${c.plan ? `<span class="b plan">🔵 ${c.plan}</span>` : ''}${c.done ? `<span class="b done">✅ ${c.done}</span>` : ''}${c.miss ? `<span class="b miss">✖️ ${c.miss}</span>` : ''}
-                            ${p.nextContactDate ? `<div class="nx">⏭ ${t2('Muimui','Follow up')} <b>${fmtNice(p.nextContactDate)}</b>${p.poc ? ' · ' + esc(p.poc) : ''}</div>` : ''}
+                            ${fuChipHTML(p)}
                         </div>
                     </div>
 
@@ -3726,7 +3784,7 @@
                             <button class="wk-btn" onclick="wkNav(-1)">◀</button>
                             ${off !== 0 ? `<button class="wk-btn gold" onclick="wkNav(0)">${t2('Uike ni','This week')}</button>` : ''}
                             <button class="wk-btn" onclick="wkNav(1)">▶</button>
-                            <button class="wk-btn gold" onclick="wkShare()">📱 ${t2('Vahevahe','Share plan')}</button>
+                            ${off === 0 ? carryBtnHTML(tab) : ''}<button class="wk-btn gold" onclick="wkShare()">📱 ${t2('Vahevahe','Share plan')}</button>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mt-4">
@@ -3836,16 +3894,9 @@
             return LANES.map(l => `<optgroup label="${l.emoji} ${t2(l.to,l.en)}">${INDICATORS.filter(i => i.lane === l.k).map(i => `<option value="${i.code}">${i.emoji} ${indName(i)} (${i.code})</option>`).join('')}</optgroup>`).join('');
         }
         function renderWeekBadge() {
-            const today = new Date(); today.setHours(0,0,0,0);
-            const in7 = new Date(today); in7.setDate(today.getDate()+7);
-            const allPeople = [...state.friends, ...state.returning].filter(p => p.name);
-            const overdue = allPeople.filter(p => p.nextContactDate && parseLocalDate(p.nextContactDate) < today).length;
-            const thisWeek = allPeople.filter(p => p.nextContactDate && parseLocalDate(p.nextContactDate) >= today && parseLocalDate(p.nextContactDate) <= in7).length;
-            const tISO = todayISO();
-            const planDue = allWeekItems(wkKeyFor(0), 'all').filter(i => i.status === 'plan' && i.day <= tISO).length;
-            const total = overdue + thisWeek + planDue;
-            if (total === 0) return '';
-            return `<span class="ml-1 ${overdue > 0 ? 'bg-red-500' : 'bg-orange-400'} text-white rounded-full px-1.5 text-xs font-black">${total}</span>`;
+            const n = needActionCount('all');
+            if (!n.total) return '';
+            return `<span class="ml-1 ${n.overdue > 0 ? 'bg-red-500' : 'bg-orange-400'} text-white rounded-full px-1.5 text-xs font-black" title="${n.overdue} overdue follow-ups · ${n.due} planned tasks due today or earlier">${n.total}</span>`;
         }
 
         function renderThisWeek() {
@@ -3954,7 +4005,7 @@
                 return lines.join('\n');
             }
 
-            const totalAction = overdue.length + dueThisWeek.length;
+            const totalAction = needActionCount(weekFilter).total;
 
             return `
             <div class="space-y-5">
@@ -3978,7 +4029,7 @@
                             </div>
                             <div class="text-center bg-white/20 rounded-xl px-4 py-2">
                                 <div class="text-2xl font-black">${totalAction}</div>
-                                <div class="text-xs font-bold text-rose-200">Need Action</div>
+                                <div class="text-xs font-bold text-rose-200" title="Overdue follow-ups + planned tasks due today or earlier — the same number as the tab badge">Need Action</div>
                             </div>
                             <button onclick="toggleAddContact()" class="flex items-center gap-2 px-4 py-2.5 bg-white/20 text-white rounded-xl font-black text-sm shadow-lg hover:bg-white/30 transition-all hover-lift">➕ ${t('Add')}</button>
                             <button onclick="sendWeeklyFocus()" class="flex items-center gap-2 px-4 py-2.5 bg-white text-rose-700 rounded-xl font-black text-sm shadow-lg hover:shadow-xl transition-all hover-lift">
@@ -4144,8 +4195,8 @@
                 const d = parseLocalDate(dateStr); d.setHours(0,0,0,0);
                 return Math.ceil((d - today) / (1000*60*60*24));
             }
-            const overdue = allPeople.filter(p => p.nextContactDate && getDaysUntil(p.nextContactDate) < 0);
-            const dueThisWeek = allPeople.filter(p => p.nextContactDate && getDaysUntil(p.nextContactDate) >= 0 && getDaysUntil(p.nextContactDate) <= 7);
+            const overdue = allPeople.filter(p => fuKind(p) === 'overdue');
+            const dueThisWeek = allPeople.filter(p => fuKind(p) === 'week');
             const weekEvents = (state.events||[]).filter(e => {
                 const d = parseLocalDate(e.date); d.setHours(0,0,0,0);
                 return d >= today && d <= in7;
@@ -4190,7 +4241,7 @@
             const currentMonthKey = MONTHS[today.getMonth()];
             const allPeople = [...state.friends.map(p=>({...p,_tab:'friends'})), ...state.returning.map(p=>({...p,_tab:'returning'}))].filter(p=>p.name);
             const boardFilter = state.boardFilter || 'all';
-            const filteredPeople = boardFilter === 'all' ? allPeople : boardFilter === 'overdue' ? allPeople.filter(p => p.nextContactDate && parseLocalDate(p.nextContactDate) < today) : allPeople.filter(p => (p.assignment || p.assignedTo) === boardFilter);
+            const filteredPeople = boardFilter === 'all' ? allPeople : boardFilter === 'overdue' ? allPeople.filter(p => fuKind(p) === 'overdue') : allPeople.filter(p => (p.assignment || p.assignedTo) === boardFilter);
 
             function getColumn(p) {
                 const allActs = Object.values(p.progress||{}).flat();
@@ -4705,7 +4756,8 @@
 
             // Engagement rate (people with ANY activity)
             const engaged = currentList.filter(p=>Object.values(p.progress||{}).flat().length>0).length;
-            const engagementRate = currentList.length > 0 ? Math.round((engaged/currentList.length)*100) : 0;
+            const _named14 = currentList.filter(p => p.name);
+            const engagementRate = _named14.length ? Math.round(_named14.filter(p => p.lastContactDate && -daysFromToday(p.lastContactDate) <= 14).length / _named14.length * 100) : 0;   // contacted in the last 14 days
 
             // ── Follow-up health (mirrors the This Week board) ──
             const _today = new Date(); _today.setHours(0,0,0,0);
@@ -4857,6 +4909,8 @@
                 <div class="space-y-5">
                     ${imageSlot('kpi', { label: t2('Foto ki he Tapuleti KPI','Photo (top of KPI Dashboard)') })}
                     ${weeklyKpiHTML(scope === 'both' ? 'all' : (state.activeTab === 'returning' ? 'returning' : 'friends'))}
+                    ${shareNudgeHTML()}
+                    ${wmScoreHTML(4)}
                     <!-- Scope toggle: Friends / Returning / Both -->
                     <div class="seg" style="display:inline-flex;">
                         <button onclick="setActiveTab('friends')" aria-pressed="${scope!=='both' && state.activeTab==='friends'}">👤 ${t('Friends')}</button>
@@ -4908,7 +4962,7 @@
                         <div class="bg-white/95 backdrop-blur-md rounded-2xl p-5 shadow-xl hover-lift border-t-4 border-purple-400 text-center">
                             <div class="text-4xl mb-1">📈</div>
                             <div class="text-4xl font-black text-purple-600">${engagementRate}%</div>
-                            <div class="text-xs font-bold text-gray-500 mt-1 uppercase tracking-wide">${t('Engagement Rate')}</div>
+                            <div class="text-xs font-bold text-gray-500 mt-1 uppercase tracking-wide">${t2('Fetuʻutaki ʻi he ʻaho 14','Contacted · last 14 days')}</div>
                         </div>
                         <div class="bg-white/95 backdrop-blur-md rounded-2xl p-5 shadow-xl hover-lift border-t-4 border-emerald-400 text-center">
                             <div class="text-4xl mb-1">🔥</div>
@@ -4944,7 +4998,7 @@
                     <!-- Follow-Up Health (from This Week board) -->
                     <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl p-5 hover-lift border-2 ${accentBorder}">
                         <h3 class="font-black text-xl mb-1 ${accentText}">📋 ${t('Contact Follow-Up Health')}</h3>
-                        <p class="text-xs text-gray-500 mb-4 font-semibold">${t('Live snapshot of the This Week board for this group')}</p>
+                        <p class="text-xs text-gray-500 mb-4 font-semibold">${t2('Mei he papa ʻUike Ni','Live from the This Week board')} · ${scope === 'both' ? t2('Kaungāmeʻa + Foki Mai','Friends + Returning') : state.activeTab === 'returning' ? t2('Foki Mai pē','Returning only') : t2('Kaungāmeʻa pē','Friends only')}</p>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                             <div class="rounded-2xl p-4 text-center border-t-4 border-red-400" style="background:var(--ss-red-wash);">
                                 <div class="text-3xl mb-1">🔴</div>
@@ -5033,19 +5087,19 @@
                     <!-- 21-Day Promise participation -->
                     <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl p-6 hover-lift border-2 ${accentBorder}">
                         <h3 class="font-black text-xl mb-1 ${accentText}">🙏 ${t2('Kau ʻi he Palōmesi ʻAho ʻe 21','21-Day Promise Participation')}</h3>
-                        <p class="text-xs text-gray-500 mb-4 font-semibold">${t2('Mei he tracker ʻo e Palōmesí','From the 21-Day Promise tab')}</p>
+                        <p class="text-xs text-gray-500 mb-4 font-semibold">${t2('Mei he tapa Fakaafe → Palōmesi ʻAho ʻe 21','From Invite → 21-Day Promise')}</p>
                         <div class="grid grid-cols-3 gap-3">
                             <div class="rounded-xl p-3 text-center" style="background:var(--ss-surface-2);border:1px solid var(--ss-line-2);">
-                                <div class="text-2xl font-black ${accentText}">${ppl.length}</div>
-                                <div class="text-xs font-bold text-gray-500 mt-1 uppercase">${t2('Kau','Tracked')}</div>
+                                <div class="text-2xl font-black ${accentText}">${ppl.filter(p => (p.startDate||'').startsWith(todayISO().slice(0,7))).length}</div>
+                                <div class="text-xs font-bold text-gray-500 mt-1 uppercase">${t2('Kamata ʻi he māhina ni','Started this month')}</div>
                             </div>
                             <div class="rounded-xl p-3 text-center" style="background:var(--ss-surface-2);border:1px solid var(--ss-line-2);">
-                                <div class="text-2xl font-black text-blue-600">${promiseStarted}</div>
-                                <div class="text-xs font-bold text-gray-500 mt-1 uppercase">${t2('Kamata','Started')}</div>
+                                <div class="text-2xl font-black text-blue-600">${ppl.filter(p => p.startDate && !p.completeDate).length}</div>
+                                <div class="text-xs font-bold text-gray-500 mt-1 uppercase">${t2('Lolotonga','In progress')}</div>
                             </div>
                             <div class="rounded-xl p-3 text-center" style="background:var(--ss-surface-2);border:1px solid var(--ss-line-2);">
-                                <div class="text-2xl font-black text-emerald-600">${promiseFinished} <span style="font-size:14px;">(${promiseRate}%)</span></div>
-                                <div class="text-xs font-bold text-gray-500 mt-1 uppercase">${t2('Kakato','Completed')}</div>
+                                <div class="text-2xl font-black text-emerald-600">${promiseFinished}</div>
+                                <div class="text-xs font-bold text-gray-500 mt-1 uppercase">${t2('Kakato (kotoa)','Completed (all time)')}</div>
                             </div>
                         </div>
                     </div>
@@ -6433,6 +6487,8 @@
                         <td>${open.length ? open.map(x => `<div>• ${x.aux ? '<b>' + esc(auxShort(x.aux).split(' ').pop()) + '</b> · ' : ''}${esc(x.text)}${x.due ? ' <span style="color:#888;">(' + fs(x.due) + ')</span>' : ''}</div>`).join('') : '<span style="color:#aaa">—</span>'}</td></tr>`; }).join('')}</table>
                     ${(() => { const un = WM_AUX.filter(a => !(state.wardMissionaries||[]).some(m => (m.auxes||[]).includes(a.v))); return un.length ? `<div style="margin-top:6px;font-size:11.5px;color:#a13431;">⚠️ No ward missionary assigned: ${un.map(a => esc(a.v)).join(', ')}</div>` : ''; })()}</div>` : ''}
 
+                ${wmlPdfHTML(h)}
+
                 <div class="sec"><h3>📝 Plan of Action — Upcoming Week</h3>
                 ${h.weekPlan ? `<div style="border:1px solid #e3d6b3;border-radius:10px;padding:10px 12px;background:#fcfaf4;">${nl(h.weekPlan)}</div>` : '<div class="lines"><div></div><div></div><div></div></div>'}</div>
 
@@ -6849,6 +6905,8 @@
                     </div>`; }).join('')}
                 </div>
 
+                ${wmlCornerHTML(h)}
+
                 <div class="ss-blockhead"><h3>📝 ${t2('Palani ki he Uike','Plan of Action — Upcoming Week')}</h3></div>
                 <textarea class="ss-input" rows="4" oninput="hudSet('weekPlan',this.value)" placeholder="${t2('Ngaahi ngāue, ʻekitivitī, fakaafe…','Overall goals, activities, invitations, who is doing what…')}">${esc(h.weekPlan)}</textarea>
 
@@ -6875,6 +6933,548 @@
                 </div>
             </div>`;
         }
+
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // v3 · December 2026 — goal bar, ward missionary follow-through, Share nudge,
+        // referrals, Sunday planning, lessons with the missionaries, Ward Mission Leader Corner
+        // ═══════════════════════════════════════════════════════════════════════
+        // New data lives under its own node (trackerExtras) and is saved one item at a time,
+        // so a phone that still has an older copy of the app open can never erase it.
+        state.goals = state.goals || {}; state.referrals = state.referrals || {}; state.ftLessons = state.ftLessons || {};
+        onValue(ref(database, 'trackerExtras'), snap => {
+            const v = snap.val() || {};
+            state.goals = v.goals || {}; state.referrals = v.referrals || {}; state.ftLessons = v.ftLessons || {};
+            softRender();
+        });
+        function refreshSyncDot() { const el = document.getElementById('syncIndicator'); if (el) el.outerHTML = syncIndicatorHTML(); }
+        onValue(ref(database, '.info/connected'), snap => {
+            state.online = !!snap.val();
+            if (state.online) state.everOnline = true;
+            refreshSyncDot();
+        });
+        function xSet(path, val) {
+            state.syncing = true; refreshSyncDot();
+            return set(ref(database, 'trackerExtras/' + path), val).then(() => {
+                state.lastSynced = Date.now(); state.syncing = false; refreshSyncDot();
+            }).catch(err => { console.error('Save error:', err); state.syncing = false; refreshSyncDot(); showSaveMessage(t2('Hala ʻi he tauhi','Error saving')); });
+        }
+
+        // ── Follow-ups: ONE definition used by the tab badge, This Week, Dashboard, reports ──
+        const daysFromToday = iso => { const d = parseLocalDate(iso); d.setHours(0,0,0,0); const t0 = new Date(); t0.setHours(0,0,0,0); return Math.round((d - t0) / 86400000); };
+        function fuKind(p) {
+            if (p.taskDone) return 'done';
+            if (!p.nextContactDate) return 'none';
+            const d = daysFromToday(p.nextContactDate);
+            return d < 0 ? 'overdue' : d <= 7 ? 'week' : 'later';
+        }
+        const fuPeople = filter => [...(filter === 'returning' ? [] : state.friends), ...(filter === 'friends' ? [] : state.returning)].filter(p => p.name);
+        function needActionCount(filter) {
+            const ppl = fuPeople(filter);
+            const overdue = ppl.filter(p => fuKind(p) === 'overdue').length;
+            const week = ppl.filter(p => fuKind(p) === 'week').length;
+            const tISO = todayISO();
+            const due = allWeekItems(wkKeyFor(0), filter || 'all').filter(i => (i.status || 'plan') === 'plan' && i.day <= tISO).length;
+            return { overdue, week, due, total: overdue + due };   // what This Week actually lists: overdue follow-ups + planned tasks due today or earlier
+        }
+        function fuChipHTML(p) {
+            const k = fuKind(p);
+            if (k === 'none') return '';
+            if (k === 'done') return `<div class="nx" style="color:var(--ss-sage);">✅ ${t2('Kuo muimui','Followed up')}${p.taskDoneDate ? ' <b>' + fmtNice(p.taskDoneDate) + '</b>' : ''}${p.poc ? ' · ' + esc(p.poc) : ''}</div>`;
+            if (k === 'overdue') return `<div class="nx" style="color:var(--ss-red);font-weight:800;">🔴 ${t2('Muimui','Follow up')} <b>${fmtNice(p.nextContactDate)}</b> · ${-daysFromToday(p.nextContactDate)}${t2(' ʻaho tōmui','d late')}${p.poc ? ' · ' + esc(p.poc) : ''}</div>`;
+            return `<div class="nx">⏭ ${t2('Muimui','Follow up')} <b>${fmtNice(p.nextContactDate)}</b>${p.poc ? ' · ' + esc(p.poc) : ''}</div>`;
+        }
+
+        // ── Goal bar ──
+        const isConvertCP = cp => { const a = Object.values(cp.progress || {}).flat(); return a.includes('B') || !a.includes('ACTIVE'); };
+        function goalStats(year) {
+            const y = String(year), tISO = todayISO();
+            const cps = (state.covenantPath || []).filter(cp => cp.name && (cp.baptismDate || '').startsWith(y));
+            const baptized = cps.filter(isConvertCP).length;
+            const dateSet = [...state.friends, ...state.returning].filter(p => p.name && (
+                (p.baptismDate && p.baptismDate >= tISO) ||
+                (!p.baptismDate && Object.values(p.progress || {}).flat().includes('BD')))).length;
+            return { baptized, returned: cps.length - baptized, dateSet };
+        }
+        function goalBarHTML() {
+            const now = new Date(), year = now.getFullYear();
+            const g = (state.goals || {})[year], s = goalStats(year);
+            const nextBtn = now.getMonth() === 11 && !(state.goals || {})[year + 1]
+                ? `<button class="gb-link" onclick="setYearGoal(${year + 1})">＋ ${t2('Fokotuʻu taumuʻa ' + (year + 1), 'Set our ' + (year + 1) + ' goal')}</button>` : '';
+            if (!g || !g.target) return `<div class="gb gb-empty no-print">
+                <span>🎯 ${t2('Heʻeki ai ha taumuʻa ki he ' + year, 'No ' + year + ' goal set yet')} · ✨ <b>${s.baptized}</b> ${t2('papitaiso','baptized')} · 📅 <b>${s.dateSet}</b> ${t2('ʻaho kuo fokotuʻu','date set')}</span>
+                <span class="flex gap-2 items-center">${nextBtn}<button class="wk-btn sm gold" onclick="setYearGoal(${year})">＋ ${t2('Fokotuʻu taumuʻa','Set our goal')}</button></span></div>`;
+            const pct = Math.min(100, Math.round(s.baptized / g.target * 100));
+            const pctDate = Math.max(0, Math.min(100 - pct, Math.round(s.dateSet / g.target * 100)));
+            const left = Math.max(0, g.target - s.baptized);
+            const endY = new Date(year, 11, 31); endY.setHours(0,0,0,0); const t0 = new Date(); t0.setHours(0,0,0,0);
+            const daysLeft = Math.round((endY - t0) / 86400000);
+            return `<div class="gb no-print">
+                <div class="gb-top">
+                    <div class="gb-title">🎯 ${year} ${t2('Taumuʻa','Goal')}: <b>${g.target}</b> ${t2('papitaiso','baptisms')}</div>
+                    <div class="gb-stats">
+                        <span><i class="dot" style="background:var(--ss-gold);"></i>✨ <b>${s.baptized}</b> ${t2('papitaiso','baptized')}</span>
+                        <span><i class="dot" style="background:#6E86C6;"></i>📅 <b>${s.dateSet}</b> ${t2('ʻaho kuo fokotuʻu','date set')}</span>
+                        <span>💙 <b>${s.returned}</b> ${t2('foki mai','returned to activity')}</span>
+                        <button class="gb-edit" onclick="setYearGoal(${year})" title="${t2('Liliu','Change the goal')}">✏️</button>
+                    </div>
+                </div>
+                <div class="gb-track"><i style="width:${pct}%;"></i><i class="d" style="width:${pctDate}%;"></i></div>
+                <div class="gb-foot"><span>${left ? `<b>${left}</b> ${t2('toe','to go')} · ${daysLeft} ${t2('ʻaho toe ʻi he ' + year,'days left in ' + year)}` : '🎉 ' + t2('Kuo aʻusia ʻa e taumuʻa! Hokohoko atu.','Goal reached — keep loving, sharing and inviting!')}</span>${nextBtn}</div>
+            </div>`;
+        }
+        function askLeaderCode() {
+            if (leaderUnlocked()) return true;
+            const code = prompt(t2('Fakahū ʻa e fika ki he Kau Takí:','Enter the leadership code:'));
+            if (code === null) return false;
+            if (code.trim().toLowerCase() !== LEADER_CODE) { showSaveMessage(t2('🔒 Fika hala','🔒 Wrong code')); return false; }
+            try { localStorage.setItem('f5_leader','1'); } catch(e){ window.__leader = true; }
+            return true;
+        }
+        window.setYearGoal = (year) => {
+            year = year || new Date().getFullYear();
+            if (!askLeaderCode()) return;
+            const cur = ((state.goals || {})[year] || {}).target || '';
+            const v = prompt(t2(`Ko e papitaiso ʻe fiha ko e taumuʻa ʻo e ${year}?`, `How many baptisms is our ${year} goal?`), cur);
+            if (v === null) return;
+            const n = parseInt(String(v).trim(), 10);
+            if (!(n > 0 && n < 1000)) { showSaveMessage(t2('Fakahū ha fika','Enter a number, like 5')); return; }
+            state.goals = { ...(state.goals || {}), [year]: { target: n, setAt: todayISO() } };
+            xSet('goals/' + year, state.goals[year]); render();
+            showSaveMessage(`🎯 ${year} ${t2('taumuʻa','goal')}: ${n}`);
+        };
+
+        // ── "Who will make the contact?" — pick from the ward missionary roster ──
+        const wkRoster = () => [...new Set((state.wardMissionaries || []).map(m => (m.name || '').trim()).filter(Boolean))];
+        const whoField = val => {
+            const roster = wkRoster();
+            const extras = [(state.wmlName || '').trim(), 'Full-time missionaries'].filter(Boolean).filter(n => !roster.includes(n));
+            const recent = wkPocNames().filter(n => !roster.includes(n) && !extras.includes(n)).slice(0, 12);
+            const known = [...roster, ...extras, ...recent];
+            const v = (val || '').trim(), other = !!v && !known.includes(v);
+            const opt = n => `<option value="${esc(n)}" ${n === v ? 'selected' : ''}>${esc(n)}</option>`;
+            return `
+            <div class="wk-ml">👤 ${t2('Ko hai te ne fai ʻa e fetuʻutakí?','Who will make the contact?')} <span style="color:var(--ss-red);">*</span></div>
+            <select id="wkWhoSel" class="ss-input" onchange="_wkWhoPick(this.value)">
+                <option value="" ${!v ? 'selected' : ''}>${t2('Fili…','Choose who…')}</option>
+                ${roster.length ? `<optgroup label="🙋 ${t2('Kau faifekau ʻuōti','Ward missionaries')}">${roster.map(opt).join('')}</optgroup>` : ''}
+                ${extras.length ? `<optgroup label="🛡️ ${t2('Kau taki & faifekau taimi kakato','Leaders & full-time missionaries')}">${extras.map(opt).join('')}</optgroup>` : ''}
+                ${recent.length ? `<optgroup label="🕘 ${t2('Kuo ngāue ki ai kimuʻa','Used before')}">${recent.map(opt).join('')}</optgroup>` : ''}
+                <option value="__other" ${other ? 'selected' : ''}>✍️ ${t2('Ha taha kehe…','Someone else…')}</option>
+            </select>
+            <input id="wkWho" class="ss-input" style="margin-top:6px;${other ? '' : 'display:none;'}" value="${esc(v)}" placeholder="${t2('Hingoa','Type their name')}" oninput="_wkWho(this.value)" />
+            ${roster.length ? '' : `<div style="font-size:11.5px;color:var(--ss-muted);margin-top:5px;">💡 ${t2('Tānaki ʻa e kau faifekau ʻuōti ʻi he Kau Taki → Kau Faifekau ʻUōti.','Add the ward missionaries in Leadership → Ward Missionaries and they show up here.')}</div>`}`;
+        };
+        window._wkWho = v => { _wkm.who = v; ['wkWho','wkWhoSel'].forEach(id => document.getElementById(id)?.classList.remove('wk-need')); };
+        window._wkWhoPick = v => {
+            const inp = document.getElementById('wkWho'); if (!inp) return;
+            document.getElementById('wkWhoSel')?.classList.remove('wk-need');
+            if (v === '__other') { inp.style.display = ''; inp.value = ''; _wkm.who = ''; inp.focus(); }
+            else { inp.style.display = 'none'; inp.value = v; _wkm.who = v; }
+        };
+        function wkNeedWho() {
+            const i = document.getElementById('wkWho'), s = document.getElementById('wkWhoSel');
+            const el = i && i.style.display !== 'none' ? i : (s || i);
+            el?.classList.add('wk-need'); el?.focus();
+        }
+
+        // ── Ward missionary follow-through (last N weeks, from the weekly plans) ──
+        function wmScore(weeks) {
+            const tISO = todayISO(), rows = {};
+            wkRoster().forEach(n => { rows[n.toLowerCase()] = { name:n, roster:true, plan:0, done:0, miss:0, late:0, people:new Set() }; });
+            for (let o = 0; o < weeks; o++) allWeekItems(wkKeyFor(-o), 'all').forEach(i => {
+                const n = (i.who || '').trim(); if (!n) return;
+                const k = n.toLowerCase();
+                const r = rows[k] || (rows[k] = { name:n, roster:false, plan:0, done:0, miss:0, late:0, people:new Set() });
+                const st = i.status || 'plan'; r[st]++;
+                if (st === 'plan' && i.day < tISO) r.late++;
+                r.people.add(i.tab + i.pid);
+            });
+            return Object.values(rows).map(r => {
+                const due = r.done + r.miss + r.late;
+                return { ...r, people: r.people.size, total: r.plan + r.done + r.miss, due, rate: due ? Math.round(r.done / due * 100) : null };
+            }).sort((a, b) => (b.roster - a.roster) || (b.total - a.total) || a.name.localeCompare(b.name));
+        }
+        function wmScoreHTML(weeks) {
+            weeks = weeks || 4;
+            const rows = wmScore(weeks).filter(r => r.roster || r.total);
+            if (!rows.length) return '';
+            const idle = rows.filter(r => r.roster && !r.total);
+            const col = r => r.rate === null ? 'var(--ss-line-2)' : r.rate >= 80 ? '#2E9E5B' : r.rate >= 50 ? 'var(--ss-gold)' : '#C8505F';
+            return `<div class="wk-hero">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="wk-l" style="color:var(--ss-gold-deep);">🙋 ${t2('Muimui ʻa e Kau Faifekau ʻUōtí','Ward Missionary Follow-Through')} · ${t2('uike ʻe ' + weeks, 'last ' + weeks + ' weeks')}</div>
+                    <span style="font-size:12px;color:var(--ss-muted);font-weight:700;">${t2('Kakato / naʻe tonu ke fai','Completed / due so far')}</span>
+                </div>
+                <div class="wms">${rows.map(r => `<div class="wms-row">
+                    <span class="nm">${r.roster ? '🙋' : '👤'} ${esc(r.name)}</span>
+                    <span class="pp">${r.people} ${t2('tokotaha', r.people === 1 ? 'person' : 'people')} · ${r.total} ${t2('ngāue', r.total === 1 ? 'task' : 'tasks')}</span>
+                    <span class="tr"><i style="width:${r.rate || 0}%;background:${col(r)};"></i></span>
+                    <b>${r.due ? r.done + '/' + r.due : '—'}</b>
+                </div>`).join('')}</div>
+                ${idle.length ? `<div class="wms-note">💡 ${t2('ʻIkai ha ngāue ʻi he uike ʻe ' + weeks + ':','No plans in ' + weeks + ' weeks:')} <b>${idle.map(r => esc(r.name)).join(', ')}</b> — ${t2('fili kinautolu ki he palani hoko.','great people to give the next plan to.')}</div>` : ''}
+            </div>`;
+        }
+
+        // ── Share nudge ──
+        const SHARE_IDEAS = {
+            11: ['Text a friend one of the Church’s Christmas videos with a line about why it matters to you.',
+                 'Share a favorite Christmas scripture (Luke 2, or 2 Nephi 25:26) and how it helps you.',
+                 'Send the link to the ward Christmas program or activity with “I’d love to sit with you.”'],
+            all: ['Share a favorite scripture or conference quote by text, with one sentence about why you love it.',
+                  'Send the link to an upcoming ward activity (Activity Sharing).',
+                  'Tell a friend how a prayer was answered this week.',
+                  'Share the Book of Mormon app or a free copy.',
+                  'Share a Church resource that meets a need — FamilySearch, EnglishConnect, or self-reliance.']
+        };
+        function shareNudgeHTML() {
+            const now = new Date(), m = MONTHS[now.getMonth()];
+            const lc = laneCounts([...state.friends, ...state.returning].filter(p => p.name), [m]);
+            const others = (lc.love + lc.invite) / 2;
+            if (!(others >= 2 && lc.share < others * 0.5)) return '';
+            const ideas = SHARE_IDEAS[now.getMonth()] || SHARE_IDEAS.all;
+            const idea = ideas[now.getDate() % ideas.length];
+            return `<div class="nudge no-print">
+                <div class="nh">🤲 ${t2('ʻOku siʻi ʻa e Vahevahé ʻi he māhina ni','Sharing is low this month')} <span>· ${t2('Vahevahe','Share')} ${lc.share} · ${t2('ʻOfa','Love')} ${lc.love} · ${t2('Fakaafe','Invite')} ${lc.invite}</span></div>
+                <div class="nb">💡 ${esc(idea)}</div>
+                <div class="nf">${t2('Palani ha Vahevahe ʻe taha ki he kaungāmeʻa taki taha ʻi he uike ni.','Plan one Share for each friend this week — tap ＋ Plan on a day and pick a teal Share item.')}</div>
+            </div>`;
+        }
+
+        // ── Add a person (used by referrals) ──
+        function addPersonTo(tab, fields) {
+            const list = state[tab];
+            const person = { id: Math.max(...list.map(p => p.id), tab === 'returning' ? 99 : 0) + 1, name:'', notes:'', progress:{}, assignment:'', goal:'',
+                emoji: tab === 'friends' ? '👤' : '💙', assignedTo:'', nextContactDate:'', nextAction:'', lastContactDate:'', lastContactType:'', taskDone:false, taskDoneDate:'', baptismDate:'', keepLoving:false,
+                category: tab === 'friends' ? 'NM' : '', ...fields };
+            if (fields.assignedTo) person.assignment = fields.assignedTo;
+            const blank = list.findIndex(p => !p.name && !Object.values(p.progress || {}).flat().length);
+            if (blank >= 0) { person.id = list[blank].id; list[blank] = person; } else list.push(person);
+            state[tab] = [...list];
+            return person;
+        }
+
+        // ── Referrals: any member can send a name; the Ward Mission Leader accepts it ──
+        const REF_AGES = [['','Not sure'],['Primary','Child (Primary)'],['Youth','Youth (12–17)'],['Young Single Adults','Young single adult'],['Adult','Adult'],['Family','Family']];
+        const refList = () => Object.entries(state.referrals || {}).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id));
+        window.openReferral = () => {
+            wkModalShell(`
+                <div class="wk-mh"><div><div class="wk-mk">📥 ${t2('Fakahū ha kaungāmeʻa','Refer a friend')}</div><div class="wk-mt">${t2('Ko hai ʻoku ke fakakaukau ki ai?','Who are you thinking of?')}</div>
+                    <div style="font-size:12.5px;color:var(--ss-muted);margin-top:3px;">${t2('ʻE ʻave ki he Taki Faifekau Fakauōtí.','This goes to the Ward Mission Leader. Someone will reach out with love — never pressure.')}</div></div><button class="wk-x" onclick="wkClose()">✕</button></div>
+                <div class="wk-mb" style="display:grid;gap:12px;">
+                    <div><div class="wk-ml">${t2('Hingoa ʻo e kaungāmeʻá','Their name')} <span style="color:var(--ss-red);">*</span></div><input id="refName" class="ss-input" placeholder="${t2('Hingoa','First and last name')}" /></div>
+                    <div><div class="wk-ml">${t2('Hoʻo hingoá','Your name')} <span style="color:var(--ss-red);">*</span></div><input id="refBy" class="ss-input" placeholder="${t2('Ko hai ʻoku ne fakahū','So we can thank you and ask questions')}" /></div>
+                    <div><div class="wk-ml">${t2('ʻOku mou feʻiloaki fēfē?','How do you know them?')}</div><input id="refRel" class="ss-input" placeholder="${t2('Kaungāʻapi, kāinga, kaungāngāue…','Neighbor, cousin, coworker, my son’s friend…')}" /></div>
+                    <div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+                        <div><div class="wk-ml">${t2('Taʻu','Age group')}</div><select id="refAge" class="ss-input">${REF_AGES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>
+                        <div><div class="wk-ml">${t2('Founga fetuʻutaki','Best way to reach them')}</div><input id="refContact" class="ss-input" placeholder="${t2('Telefoni, fale…','Phone, or “ask me first”')}" /></div>
+                    </div>
+                    <div><div class="wk-ml">${t2('Ko e hā ʻe tokoni ke tau ʻiloʻi?','Anything that would help?')}</div><textarea id="refNotes" class="ss-input" rows="3" placeholder="${t2('ʻOku nau saiʻia ʻi he…','Interests, needs, what they asked about, a good time to visit…')}"></textarea></div>
+                </div>
+                <div class="wk-mf"><button class="wk-btn" onclick="wkClose()">${t('Close')}</button><button class="wk-btn gold" onclick="saveReferral()">📥 ${t2('ʻAve','Send referral')}</button></div>`);
+            setTimeout(() => document.getElementById('refName')?.focus(), 50);
+        };
+        window.saveReferral = () => {
+            const g = id => (document.getElementById(id)?.value || '').trim();
+            const name = g('refName'), by = g('refBy');
+            if (!name) { const e = document.getElementById('refName'); e?.classList.add('wk-need'); e?.focus(); return; }
+            if (!by) { const e = document.getElementById('refBy'); e?.classList.add('wk-need'); e?.focus(); return; }
+            const id = 'ref_' + Date.now();
+            const r = { name, by, rel: g('refRel'), contact: g('refContact'), age: g('refAge'), notes: g('refNotes'), date: todayISO(), status: 'new' };
+            state.referrals = { ...(state.referrals || {}), [id]: r };
+            xSet('referrals/' + id, r);
+            wkClose(); render();
+            showSaveMessage('🙏 ' + t2('Mālō! Kuo ʻave ʻa ' + name, 'Thank you! ' + name + ' was sent to the Ward Mission Leader.'));
+            if ((location.hash || '').toLowerCase() === '#refer') history.replaceState(null, '', location.pathname + location.search);
+        };
+        window.shareReferralLink = () => {
+            const url = location.origin + location.pathname + '#refer';
+            const text = 'Riverton 24th — Do you know someone who would enjoy church, a ward activity, or meeting the missionaries? Send their name here:';
+            if (navigator.share) navigator.share({ title: 'Refer a friend', text, url }).catch(() => {});
+            else navigator.clipboard.writeText(text + ' ' + url).then(() => showSaveMessage('✓ ' + t2('Kuo kopi','Referral link copied')));
+        };
+        const REF_ORG = { 'Primary':'Primary', 'Youth':'', 'Young Single Adults':'Young Single Adults' };
+        window.refAccept = (id, tab) => {
+            const r = (state.referrals || {})[id]; if (!r) return;
+            const notes = [r.notes, r.contact ? 'Contact: ' + r.contact : '', 'Referred by ' + r.by + ' on ' + fmtNice(r.date)].filter(Boolean).join('\n');
+            addPersonTo(tab, { name: r.name, relation: r.rel || '', notes, assignedTo: REF_ORG[r.age] || '', category: tab === 'friends' ? 'NM' : '' });
+            const nr = { ...r, status: 'accepted', acceptedAs: tab, closedDate: todayISO() };
+            state.referrals = { ...state.referrals, [id]: nr };
+            xSet('referrals/' + id, nr); saveToFirebase(); render();
+            showSaveMessage('✓ ' + r.name + t2(' kuo tānaki', ' added to ' + (tab === 'friends' ? 'Friends' : 'Returning') + ' — now give them a plan'));
+        };
+        window.refDismiss = id => {
+            const r = (state.referrals || {})[id]; if (!r) return;
+            if (!confirm(t2('Tāpuni ʻa e fakahū ko ʻeni?', 'Close this referral without adding ' + r.name + '?'))) return;
+            const nr = { ...r, status: 'closed', closedDate: todayISO() };
+            state.referrals = { ...state.referrals, [id]: nr }; xSet('referrals/' + id, nr); render();
+        };
+        function referralInboxHTML() {
+            const all = refList(), open = all.filter(r => r.status === 'new');
+            const m = todayISO().slice(0, 7), monthN = all.filter(r => (r.date || '').startsWith(m)).length;
+            return `<div class="wk-hero">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                        <div class="wk-l" style="color:var(--ss-gold-deep);">📥 ${t2('Ngaahi Fakahū','Referrals')} ${open.length ? `<span class="ref-new">${open.length} ${t2('foʻou','new')}</span>` : ''}</div>
+                        <div style="font-size:12.5px;color:var(--ss-muted);margin-top:2px;">${monthN} ${t2('ʻi he māhina ni','this month')} · ${t2('Ko e kāingalotu kotoa pē ʻe lava ʻo fakahū ha hingoa.','Any member can send a name from the link.')}</div>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <button class="wk-btn sm" onclick="openReferral()">＋ ${t2('Fakahū','Refer a friend')}</button>
+                        <button class="wk-btn sm gold" onclick="shareReferralLink()">📱 ${t2('Vahevahe ʻa e link','Share referral link')}</button>
+                    </div>
+                </div>
+                ${open.length ? `<div class="ref-list">${open.map(r => `<div class="ref-row">
+                    <div class="min-w-0 flex-1">
+                        <div style="font-weight:800;color:var(--ss-ink);">${esc(r.name)} ${r.age ? `<span class="ref-tag">${esc((REF_AGES.find(a => a[0] === r.age) || [,''])[1])}</span>` : ''}</div>
+                        <div class="sub">📨 ${t2('Mei he','From')} <b>${esc(r.by)}</b>${r.rel ? ' · ' + esc(r.rel) : ''} · ${fmtNice(r.date)}${r.contact ? ' · 📞 ' + esc(r.contact) : ''}</div>
+                        ${r.notes ? `<div class="sub" style="margin-top:3px;">🗒️ ${esc(r.notes)}</div>` : ''}
+                    </div>
+                    <div class="flex gap-1.5 flex-wrap justify-end">
+                        <button class="wk-btn sm green" onclick="refAccept('${r.id}','friends')">👤 ${t2('Kaungāmeʻa','Add as Friend')}</button>
+                        <button class="wk-btn sm" onclick="refAccept('${r.id}','returning')">💙 ${t2('Foki Mai','Returning')}</button>
+                        <button class="wk-btn sm" title="${t2('Tāpuni','Close')}" onclick="refDismiss('${r.id}')">✕</button>
+                    </div>
+                </div>`).join('')}</div>` : ''}
+            </div>`;
+        }
+
+        // ── Sunday planning: who still needs a plan + carry over last week ──
+        function needsPlanHTML(filter) {
+            const key = wkKeyFor(0), tISO = todayISO(), out = [];
+            [['friends', state.friends], ['returning', state.returning]].forEach(([tab, list]) => {
+                if (filter && filter !== 'all' && filter !== tab) return;
+                (list || []).filter(p => p.name && !wkItems(p, key).length).forEach(p => out.push({ p, tab, since: p.lastContactDate ? -daysFromToday(p.lastContactDate) : null }));
+            });
+            if (!out.length) return '';
+            out.sort((a, b) => (b.since === null ? 9999 : b.since) - (a.since === null ? 9999 : a.since));
+            const sunday = new Date().getDay() === 0;
+            return `<div class="wk-hero">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="wk-l" style="color:var(--ss-gold-deep);">🧭 ${sunday ? '☀️ ' + t2('Sāpate — ʻaho palani','Sunday — planning day') + ' · ' : ''}${t2('Kau ʻoku fiemaʻu ha palani','Who still needs a plan this week')} <span class="ref-new" style="background:var(--ss-surface-2);color:var(--ss-ink);">${out.length}</span></div>
+                    <span style="font-size:12px;color:var(--ss-muted);font-weight:700;">${t2('Kau naʻe fuoloa taha ʻa e fetuʻutaki ʻi ʻolunga','Longest since last contact at the top')}</span>
+                </div>
+                <div class="ref-list">${out.map(({ p, tab, since }) => `<div class="ref-row">
+                    <div class="min-w-0 flex-1">
+                        <div style="font-weight:800;color:var(--ss-ink);">${esc(p.name)} <span style="font-size:12px;color:var(--ss-muted);font-weight:700;">${tab === 'friends' ? '👤 ' + t('Friends') : '💙 ' + t('Returning')} · ${p.assignedTo ? orgShort(p.assignedTo) : '⚠️ ' + t2('ʻIkai vahe','Unassigned')}</span></div>
+                        <div class="sub">${since === null ? t2('Heʻeki ai ha fetuʻutaki','No contact logged yet') : since <= 0 ? t2('Fetuʻutaki ʻaho ni','Contacted today') : `${t2('Fetuʻutaki fakamuimui','Last contact')} <b style="color:${since > 14 ? 'var(--ss-red)' : 'inherit'};">${since} ${t2('ʻaho kuo ʻosi','days ago')}</b>`}${p.poc ? ' · 👤 ' + esc(p.poc) : ''}${fuKind(p) === 'week' || fuKind(p) === 'later' ? ' · ⏭ ' + t2('Muimui','Follow up') + ' <b>' + fmtNice(p.nextContactDate) + '</b>' : fuKind(p) === 'overdue' ? ' · <b style="color:var(--ss-red);">🔴 ' + t2('Tōmui','Overdue') + '</b>' : ''}</div>
+                    </div>
+                    <button class="wk-btn sm gold" onclick="wkOpenPlan('${p.id}','${tab}','${key}','${tISO}')">＋ ${t2('Palani','Plan')}</button>
+                </div>`).join('')}</div>
+            </div>`;
+        }
+        function carryCandidates(tab) {
+            const prev = wkKeyFor(-1), cur = wkKeyFor(0), out = [];
+            (state[tab] || []).filter(p => p.name).forEach(p => {
+                const have = new Set(wkItems(p, cur).map(i => i.carriedFrom).filter(Boolean));
+                wkItems(p, prev).filter(i => (i.status === 'miss' || (i.status || 'plan') === 'plan') && !have.has(i.id)).forEach(i => out.push({ p, i }));
+            });
+            return out;
+        }
+        const carryBtnHTML = tab => { const n = carryCandidates(tab).length; return n ? `<button class="wk-btn" onclick="wkCarryOver('${tab}')" title="${t2('','Copies last week’s not-done and still-planned tasks into this week')}">↪ ${t2('Hiki mai ʻe ' + n,'Carry over ' + n + ' from last week')}</button>` : ''; };
+        window.wkCarryOver = (tab) => {
+            const c = carryCandidates(tab); if (!c.length) return;
+            const cur = wkKeyFor(0), tISO = todayISO();
+            c.forEach(({ p, i }, n) => {
+                const d = parseLocalDate(i.day); d.setDate(d.getDate() + 7);
+                const day = ymd(d) < tISO ? tISO : ymd(d);
+                wkPatch(p.id, tab, cur, w => {
+                    const items = { ...(w.items || {}) };
+                    items['i' + Date.now().toString(36) + 'c' + n] = { day, code: i.code, who: i.who || '', note: i.note || '', status:'plan', followUp:'', synced:'', statusDate:'', carriedFrom: i.id };
+                    return { week: { ...w, items } };
+                });
+            });
+            saveToFirebase(); render();
+            showSaveMessage('↪ ' + c.length + t2(' kuo hiki mai ki he uike ni', ' carried over to this week'));
+        };
+
+        // ── Lessons with the full-time missionaries ──
+        const FT_LESSONS = ['The Message of the Restoration','The Plan of Salvation','The Gospel of Jesus Christ','The Commandments','Laws and Ordinances','Follow-up visit / other'];
+        const lessonList = () => Object.entries(state.ftLessons || {}).map(([id, l]) => ({ id, ...l })).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id));
+        function lessonStats() {
+            const m = todayISO().slice(0, 7), month = lessonList().filter(l => (l.date || '').startsWith(m));
+            const withMember = month.filter(l => l.member).length;
+            return { n: month.length, withMember, pct: month.length ? Math.round(withMember / month.length * 100) : null };
+        }
+        window.openLesson = () => {
+            const ppl = [...state.friends.map(p => ({ p, tab:'friends' })), ...state.returning.map(p => ({ p, tab:'returning' }))].filter(x => x.p.name);
+            const names = [...new Set([...wkRoster(), ...wkPocNames().filter(n => n !== 'Full-time missionaries')])];
+            wkModalShell(`
+                <div class="wk-mh"><div><div class="wk-mk">👔 ${t2('Lēsoni mo e kau faifekau','Lesson with the missionaries')}</div><div class="wk-mt">${t2('Lēsoni ʻo e uike ni','Log a lesson')}</div></div><button class="wk-x" onclick="wkClose()">✕</button></div>
+                <div class="wk-mb" style="display:grid;gap:12px;">
+                    <div><div class="wk-ml">${t2('Ko hai naʻe akoʻi?','Who was taught?')} <span style="color:var(--ss-red);">*</span></div>
+                        <select id="lsPerson" class="ss-input"><option value="">${t2('Fili…','Choose…')}</option>
+                        <optgroup label="👤 ${t('Friends')}">${ppl.filter(x => x.tab === 'friends').map(x => `<option value="friends:${x.p.id}">${esc(x.p.name)}</option>`).join('')}</optgroup>
+                        <optgroup label="💙 ${t('Returning')}">${ppl.filter(x => x.tab === 'returning').map(x => `<option value="returning:${x.p.id}">${esc(x.p.name)}</option>`).join('')}</optgroup></select></div>
+                    <div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+                        <div><div class="wk-ml">${t2('ʻAho','Date taught')}</div><input id="lsDate" type="date" class="ss-input" value="${todayISO()}" max="${todayISO()}" /></div>
+                        <div><div class="wk-ml">${t2('Lēsoni','Lesson')}</div><select id="lsLesson" class="ss-input">${FT_LESSONS.map(l => `<option>${l}</option>`).join('')}</select></div>
+                    </div>
+                    <div><div class="wk-ml">🧑‍🤝‍🧑 ${t2('Kāingalotu naʻe ʻi ai','Member present')}</div>
+                        <input id="lsMember" class="ss-input" list="lsMemberList" placeholder="${t2('Hingoa — pe tuku ʻataā kapau naʻe ʻikai','Name — leave blank if no member was there')}" />
+                        <datalist id="lsMemberList">${names.map(n => `<option value="${esc(n)}"></option>`).join('')}</datalist></div>
+                    <div><div class="wk-ml">📅 ${t2('Fakataha hoko','Next appointment')}</div><input id="lsNext" type="date" class="ss-input" min="${todayISO()}" /></div>
+                    <div><div class="wk-ml">🗒️ ${t2('Fakamatala','Notes / commitment invited')}</div><textarea id="lsNotes" class="ss-input" rows="2" placeholder="${t2('','e.g. invited to pray and read 3 Nephi 11')}"></textarea></div>
+                    <div style="font-size:12px;color:var(--ss-muted);">✓ ${t2('','Saving also logs “Taking missionary lessons” (and “Member present” when a member was there) on their tracker for that month.')}</div>
+                </div>
+                <div class="wk-mf"><button class="wk-btn" onclick="wkClose()">${t('Close')}</button><button class="wk-btn gold" onclick="saveLesson()">✓ ${t('Save')}</button></div>`);
+        };
+        window.saveLesson = () => {
+            const g = id => (document.getElementById(id)?.value || '').trim();
+            const who = g('lsPerson'), date = g('lsDate');
+            if (!who) { const e = document.getElementById('lsPerson'); e?.classList.add('wk-need'); e?.focus(); return; }
+            if (!validISO(date) || !date) { document.getElementById('lsDate')?.classList.add('wk-need'); return; }
+            const [tab, pid] = who.split(':'); const p = findPerson(pid, tab); if (!p) return;
+            const member = g('lsMember'), month = MONTHS[parseLocalDate(date).getMonth()];
+            const codes = ['TML', ...(member ? ['MPL'] : [])];
+            const progress = { ...(p.progress || {}) }, md = [...(progress[month] || [])], synced = [];
+            codes.forEach(c => { if (!md.includes(c)) { md.push(c); synced.push(c); } });
+            progress[month] = md;
+            updatePerson(p.id, tab, { progress, lastContactDate: (p.lastContactDate || '') > date ? p.lastContactDate : date });
+            const id = 'ls_' + Date.now();
+            const l = { tab, pid: p.id, name: p.name, date, lesson: g('lsLesson'), member, next: g('lsNext'), notes: g('lsNotes'), synced, month };
+            state.ftLessons = { ...(state.ftLessons || {}), [id]: l };
+            xSet('ftLessons/' + id, l); saveToFirebase(); wkClose(); render();
+            showSaveMessage('👔 ' + t2('Kuo tohi ʻa e lēsoni','Lesson logged') + ' · ' + p.name + (member ? ' · 🧑‍🤝‍🧑 ' + member : ''));
+        };
+        window.delLesson = id => {
+            const l = (state.ftLessons || {})[id]; if (!l) return;
+            if (!confirm(t2('Toʻo ʻa e lēsoni ko ʻeni?','Remove this lesson? Anything it added to the tracker is taken back off.'))) return;
+            const p = findPerson(l.pid, l.tab);
+            if (p && (l.synced || []).length && l.month) {
+                const progress = { ...(p.progress || {}) };
+                progress[l.month] = (progress[l.month] || []).filter(c => !l.synced.includes(c));
+                updatePerson(p.id, l.tab, { progress }); saveToFirebase();
+            }
+            const nl = { ...state.ftLessons }; delete nl[id]; state.ftLessons = nl;
+            xSet('ftLessons/' + id, null); render();
+        };
+        function lessonsPanelHTML() {
+            const all = lessonList(), s = lessonStats(), tISO = todayISO();
+            const upcoming = all.filter(l => l.next && l.next >= tISO).sort((a, b) => a.next.localeCompare(b.next));
+            return `<div class="wk-hero">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="wk-l" style="color:var(--ss-gold-deep);">👔 ${t2('Lēsoni mo e Kau Faifekau','Lessons with the Missionaries')}</div>
+                    <button class="wk-btn sm gold" onclick="openLesson()">＋ ${t2('Tohi ha lēsoni','Log a lesson')}</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-3">
+                    <div class="wk-kpi" style="border-top-color:#6E86C6;"><div class="v" style="color:#6E86C6;">${s.n}</div><div class="k">${t2('Lēsoni ʻi he māhina ni','Lessons this month')}</div></div>
+                    <div class="wk-kpi" style="border-top-color:${s.pct === null ? 'var(--ss-line-2)' : s.pct >= 50 ? '#2E9E5B' : '#C8505F'};"><div class="v" style="color:${s.pct === null ? 'var(--ss-muted)' : s.pct >= 50 ? '#2E9E5B' : '#C8505F'};">${s.pct === null ? '—' : s.pct + '%'}</div><div class="k">${t2('Mo ha kāingalotu','With a member present')}</div></div>
+                    <div class="wk-kpi" style="border-top-color:var(--ss-gold);"><div class="v" style="color:var(--ss-gold-deep);">${upcoming.length}</div><div class="k">${t2('Fakataha hoko','Next appointments')}</div></div>
+                </div>
+                ${upcoming.length ? `<div style="margin-top:10px;font-size:13px;color:var(--ss-ink);">📅 ${upcoming.slice(0, 4).map(l => `<b>${esc(l.name)}</b> ${dayShort(l.next)} ${fmtNice(l.next)}`).join(' · ')}</div>` : ''}
+                ${all.length ? `<div class="ref-list">${all.slice(0, 6).map(l => `<div class="ref-row">
+                    <div class="min-w-0 flex-1">
+                        <div style="font-weight:800;color:var(--ss-ink);">${esc(l.name)} <span style="font-size:12px;color:var(--ss-muted);font-weight:700;">· ${fmtNice(l.date)} · ${esc(l.lesson || '')}</span></div>
+                        <div class="sub">${l.member ? '🧑‍🤝‍🧑 ' + esc(l.member) : '<span style="color:var(--ss-red);font-weight:700;">⚠️ ' + t2('ʻIkai ha kāingalotu','No member present') + '</span>'}${l.next ? ' · 📅 ' + t2('Hoko','Next') + ' ' + fmtNice(l.next) : ''}${l.notes ? ' · 🗒️ ' + esc(l.notes) : ''}</div>
+                    </div>
+                    <button class="wk-btn sm" title="${t2('Toʻo','Remove')}" onclick="delLesson('${l.id}')">🗑️</button>
+                </div>`).join('')}</div>`
+                : `<div style="margin-top:10px;font-size:13px;color:var(--ss-muted);">${t2('Heʻeki ai ha lēsoni.','No lessons logged yet. After each lesson, log who was taught and which member was there.')}</div>`}
+                ${s.n && s.pct < 50 ? `<div class="wms-note">💡 ${t2('','A member at every lesson is one of the strongest helps for a friend. Ask the missionaries for their teaching times and match a member by age or organization.')}</div>` : ''}
+            </div>`;
+        }
+
+        // ── Ward Mission Leader Corner (inside the huddle) ──
+        const WML_TRAININGS = [
+            { k:'love', lane:'love', title:'Love first — notice and serve',
+              why:'Love is where every friendship starts. People feel the gospel before they hear it.',
+              steps:['Pray for each friend by name this week.','Ask yourself: what is one need they have right now?','Serve with no agenda — a meal, a ride, a text on a hard day.'],
+              practice:'Each ward missionary plans one Love contact (serve, check in, or welcome at church) for the friend they follow up with.',
+              link:'ways-to-share-the-gospel/01a-learn' },
+            { k:'share', lane:'share', title:'Share naturally — what we love about the gospel',
+              why:'Sharing is simply letting friends see what matters to us. Short and personal beats long and polished.',
+              steps:['Share one personal experience in two sentences.','Use what is easy: a video, a verse, an activity link by text.','Follow up with a question, not a pitch: “What did you think?”'],
+              practice:'In pairs, take two minutes each: share something you love about the Savior as if texting a friend.',
+              link:'sharing-the-gospel-resources-for-leaders/04-sharing-church-resources' },
+            { k:'invite', lane:'invite', title:'Invite clearly — “come and see”',
+              why:'A clear, specific invitation is easy to say yes to.',
+              steps:['Invite to something specific, with a day and time.','Offer to pick them up or sit with them.','Follow up within 48 hours, whatever the answer.'],
+              practice:'Each person writes one invitation for this week and names who will extend it.',
+              link:'ways-to-share-the-gospel/01a-learn' },
+            { k:'followup', lane:'', title:'Follow up within the week',
+              why:'Plans only help people when someone circles back. Follow-ups are where friendships grow.',
+              steps:['Before ending any contact, set the next date.','Tap the task on This Week as soon as it’s done.','Use “Carry over” on Sunday for anything that didn’t happen.'],
+              practice:'Open This Week together and clear every overdue follow-up by giving each one a name and a date.',
+              link:'sharing-the-gospel-resources-for-leaders/02-effective-coordination-with-missionaries' },
+            { k:'member', lane:'', title:'A member at every lesson',
+              why:'A friend who is taught with a member present gains a friend at church, not just a teacher.',
+              steps:['Get the missionaries’ teaching times each week.','Match a member by age, organization, or interest.','The member shares a short testimony and sits with them on Sunday.'],
+              practice:'Look at this week’s lessons and name a member for each one before the huddle ends.',
+              link:'sharing-the-gospel-resources-for-leaders/02-effective-coordination-with-missionaries' },
+            { k:'newmember', lane:'', title:'Strengthen new and returning members',
+              why:'New and returning members need a friend, a responsibility, and nourishing by the word of God.',
+              steps:['Make sure each has a ministering friend and a class companion.','Help them toward their next ordinance.','Invite them to share their own story with a friend.'],
+              practice:'Go down the Covenant Path list and name one person to check in with each new member this week.',
+              link:'sharing-the-gospel-resources-for-leaders/03-strengthening-new-members' }
+        ];
+        function wmlSuggest() {
+            const m = MONTHS[new Date().getMonth()];
+            const lc = laneCounts([...state.friends, ...state.returning].filter(p => p.name), [m]);
+            const ls = lessonStats(), na = needActionCount('all');
+            if (ls.n >= 2 && ls.pct < 50) return { k:'member', why:`Only ${ls.pct}% of this month’s lessons had a member present.` };
+            if (na.overdue > 0) return { k:'followup', why:`${na.overdue} follow-up${na.overdue === 1 ? ' is' : 's are'} overdue right now.` };
+            const lanes = ['love','share','invite'].sort((a, b) => lc[a] - lc[b]);
+            const lo = lanes[0];
+            return { k: lo, why:`${LANE[lo].en} is the lightest lane this month (Love ${lc.love} · Share ${lc.share} · Invite ${lc.invite}).` };
+        }
+        window.hudWmlUse = (k) => { const h = curHud(); const tr = WML_TRAININGS.find(x => x.k === k); if (!h || !tr) return; h.wmlTopic = tr.title; h.wmlKey = k; hudTouch(h, true); };
+        function wmlCornerHTML(h) {
+            const sug = wmlSuggest(), tr = WML_TRAININGS.find(x => x.k === sug.k) || WML_TRAININGS[0];
+            const chosen = WML_TRAININGS.find(x => x.k === h.wmlKey && x.title === h.wmlTopic);
+            const show = chosen || tr;
+            const past = (state.huddles || []).filter(x => x.id !== h.id && x.wmlTopic).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+            const ls = lessonStats(), refNew = refList().filter(r => r.status === 'new').length;
+            return `<div class="ss-blockhead"><h3>🎓 ${t2('Tafaʻaki ʻo e Taki Faifekau Fakauōtí','Ward Mission Leader Corner')}</h3><span class="en">${t2('Akoʻi ʻi he taimi ʻoku ke fili ai','Train when you choose · one skill, 5–10 minutes')}${state.wmlName ? ' · ' + esc(state.wmlName) : ''}</span></div>
+            <div class="wml">
+                <div class="wml-sug">
+                    <div class="flex items-start justify-between gap-2 flex-wrap">
+                        <div>
+                            <div class="wk-l" style="color:var(--ss-gold-deep);">${chosen ? '📌 ' + t2('Kaveinga kuo fili','Topic chosen for this huddle') : '✨ ' + t2('Fokotuʻu ki he uike ni','Suggested for this week')}</div>
+                            <div class="wml-t">${show.lane ? LANE[show.lane].emoji + ' ' : ''}${esc(show.title)}</div>
+                            ${!chosen ? `<div style="font-size:12.5px;color:var(--ss-muted);margin-top:2px;">${t2('Ko e hā','Why this one')}: ${esc(sug.why)}</div>` : ''}
+                        </div>
+                        ${!chosen ? `<button class="wk-btn sm gold" onclick="hudWmlUse('${show.k}')">✓ ${t2('Ngāueʻaki','Use this topic')}</button>` : ''}
+                    </div>
+                    <div style="font-size:13.5px;color:var(--ss-ink-soft);margin-top:8px;">${esc(show.why)}</div>
+                    <ol class="wml-steps">${show.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+                    <div style="font-size:13px;color:var(--ss-ink);"><b>🤝 ${t2('Fakaʻaongaʻi','Practice')}:</b> ${esc(show.practice)}</div>
+                    <a href="${CJC}${show.link}?lang=eng" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--ss-gold-deep);">📖 ${t2('Lau ʻi he churchofjesuschrist.org','Read more on churchofjesuschrist.org')} ↗</a>
+                </div>
+                <div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px;">
+                    <div><div class="hud-lbl">${t2('Kaveinga','Topic')}</div>
+                        <input class="ss-input" list="wmlTopics" value="${esc(h.wmlTopic || '')}" onchange="hudSet('wmlTopic',this.value);hudSet('wmlKey',(WML_T.find(x=>x.title===this.value)||{}).k||'');render()" placeholder="${t2('Fili pe tohi ha kaveinga','Pick one above or type your own')}">
+                        <datalist id="wmlTopics">${WML_TRAININGS.map(x => `<option value="${esc(x.title)}"></option>`).join('')}</datalist></div>
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ss-ink);font-size:13.5px;margin-top:18px;cursor:pointer;">
+                        <input type="checkbox" data-free ${h.wmlTaught ? 'checked' : ''} onchange="hudSet('wmlTaught',this.checked)" style="accent-color:var(--ss-gold);width:18px;height:18px;"> ✅ ${t2('Naʻe akoʻi ʻi he huddle ni','Trained in this huddle')}</label>
+                </div>
+                <textarea class="ss-input" rows="2" style="margin-top:8px;" oninput="hudSet('wmlNotes',this.value)" placeholder="${t2('Ko e hā naʻe akoʻi, mo e fakaafe naʻe fai','What was taught, and the invitation given to the ward missionaries…')}">${esc(h.wmlNotes || '')}</textarea>
+                <div class="wml-mini">
+                    <span>🔴 <b>${needActionCount('all').overdue}</b> ${t2('tōmui','overdue')}</span>
+                    <span>👔 <b>${ls.n}</b> ${t2('lēsoni', ls.n === 1 ? 'lesson' : 'lessons')} · ${ls.pct === null ? '—' : ls.pct + '%'} ${t2('mo ha kāingalotu','with a member')}</span>
+                    <span>📥 <b>${refNew}</b> ${t2('fakahū foʻou', refNew === 1 ? 'new referral' : 'new referrals')}</span>
+                </div>
+                ${wmScoreHTML(4)}
+                ${past.length ? `<div style="margin-top:10px;font-size:12.5px;color:var(--ss-muted);"><b>${t2('Kuo akoʻi','Recent topics')}:</b> ${past.map(x => `${fmtNice(x.date)} — ${esc(x.wmlTopic)}${x.wmlTaught ? ' ✅' : ''}`).join(' · ')}</div>` : ''}
+            </div>`;
+        }
+        window.WML_T = WML_TRAININGS;
+        function wmlPdfHTML(h) {
+            if (!h.wmlTopic && !h.wmlNotes) return '';
+            const tr = WML_TRAININGS.find(x => x.title === h.wmlTopic);
+            return `<div class="sec"><h3>🎓 Ward Mission Leader Corner${h.wmlTaught ? ' <span class="tag gold">Trained ✓</span>' : ''}</h3>
+                ${h.wmlTopic ? `<div><b>Topic:</b> ${esc(h.wmlTopic)}</div>` : ''}
+                ${tr ? `<div style="margin-top:4px;">${tr.steps.map(s => `<div>• ${esc(s)}</div>`).join('')}</div><div style="margin-top:4px;"><b>Practice:</b> ${esc(tr.practice)}</div>` : ''}
+                ${h.wmlNotes ? `<div style="border:1px solid #e3d6b3;border-radius:10px;padding:8px 10px;background:#fcfaf4;margin-top:6px;">${esc(h.wmlNotes).replace(/\n/g,'<br>')}</div>` : ''}</div>`;
+        }
+
+        // ── "More" menu closes when you tap anywhere else ──
+        window.closeMore = () => document.querySelectorAll('details.more-menu[open]').forEach(d => d.removeAttribute('open'));
+        document.addEventListener('click', e => { document.querySelectorAll('details.more-menu[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
+
+        // ── #refer opens the referral form (link members can use) ──
+        const openReferIfHash = () => { if ((location.hash || '').toLowerCase() === '#refer') setTimeout(openReferral, 300); };
+        window.addEventListener('hashchange', openReferIfHash);
+        openReferIfHash();
 
         // Deep-link routing: a shared link like …/#promise opens that tab.
         const HASH_VIEWS = { leadership:'leadership', huddle:'leadership', tracker:'tracker', friends:'tracker', thisweek:'thisweek', actionboard:'actionboard', board:'actionboard', charts:'charts', kpi:'charts', dashboard:'charts', events:'events', calendar:'events', challenges:'challenges', invite:'invite', promise:'promise', '21day':'promise', bom:'bomchallenge', bomchallenge:'bomchallenge', covenant:'covenant', covenantpath:'covenant', checkin:'checkin', readingcheckin:'checkin' };
