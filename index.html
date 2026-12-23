@@ -766,6 +766,61 @@
         .aux-row{ display:grid; grid-template-columns:minmax(150px,1fr) minmax(200px,1.4fr); gap:8px; align-items:center; }
         .aux-row .an{ font-size:13.5px; color:var(--ss-ink); } .aux-row .an span{ font-size:12px; color:var(--ss-muted); }
         @media(max-width:560px){ .aux-row{ grid-template-columns:1fr; } }
+        /* v7 · weekly relay */
+        .rl-wrap{ background:var(--ss-surface); border:1px solid var(--ss-line-2); border-radius:18px; padding:14px 16px; }
+        .rl-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+        .rl-k{ font-weight:900; font-size:15px; color:var(--ss-ink); }
+        .rl-past{ font-size:11px; font-weight:800; padding:2px 8px; border-radius:99px; background:var(--ss-gold-wash); color:var(--ss-gold-deep); margin-left:4px; }
+        .rl-s{ font-size:12.5px; color:var(--ss-muted); margin-top:2px; }
+        .rl-nav{ display:flex; gap:6px; flex-shrink:0; }
+        .rl-steps{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:12px; }
+        @media (max-width:900px){ .rl-steps{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        @media (max-width:520px){ .rl-steps{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        .rl-step{ text-align:left; border:1px solid var(--ss-line-2); background:var(--ss-surface-2); border-radius:13px; padding:10px 11px; cursor:pointer; font-family:'Inter',sans-serif; color:var(--ss-ink); display:flex; flex-direction:column; gap:2px; min-width:0; }
+        .rl-step:hover{ border-color:var(--ss-gold); }
+        .rl-step.done{ border-color:var(--ss-sage); background:var(--ss-sage-wash); }
+        .rl-step.late{ border-color:var(--ss-red); background:var(--ss-red-wash); }
+        .rl-n{ width:22px; height:22px; border-radius:99px; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:900; background:var(--ss-line-2); color:var(--ss-ink); flex-shrink:0; }
+        .rl-step.done .rl-n, .rl-n.done{ background:var(--ss-sage); color:#fff; }
+        .rl-step.late .rl-n, .rl-n.late{ background:var(--ss-red); color:#fff; }
+        .rl-w{ font-weight:800; font-size:13px; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .rl-x{ font-size:12px; color:var(--ss-ink-soft); }
+        .rl-d{ font-size:11.5px; font-weight:700; color:var(--ss-muted); }
+        .rl-step.late .rl-d{ color:var(--ss-red); }
+        .rl-step.done .rl-d{ color:var(--ss-sage); }
+        .rl-dirs{ margin-top:10px; border:1px dashed var(--ss-gold); border-radius:12px; padding:9px 12px; cursor:pointer; background:var(--ss-gold-wash); }
+        .rl-dh{ font-weight:800; font-size:13px; color:var(--ss-ink); }
+        .rl-dl{ font-size:12.5px; color:var(--ss-ink); margin-top:2px; }
+        .rl-dl span{ color:var(--ss-muted); }
+        .rl-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+        .rl-mb{ display:grid; gap:12px; }
+        .rl-sec{ display:grid; gap:8px; }
+        .rl-sec h4{ font-size:13.5px; font-weight:900; color:var(--ss-ink); margin:4px 0 0; }
+        .rl-sh{ display:flex; gap:10px; align-items:flex-start; padding-top:6px; border-top:1px solid var(--ss-line-2); }
+        .rl-st{ font-weight:900; font-size:14.5px; color:var(--ss-ink); }
+        .rl-note{ font-size:13px; color:var(--ss-ink); background:var(--ss-surface-2); border:1px solid var(--ss-line-2); border-radius:11px; padding:9px 11px; }
+        .rl-warn{ font-size:13px; color:var(--ss-red); background:var(--ss-red-wash); border-radius:11px; padding:9px 11px; font-weight:700; }
+        .rl-empty{ font-size:13.5px; color:var(--ss-muted); }
+        .rl-row{ display:flex; gap:8px; align-items:center; border:1px solid var(--ss-line-2); border-radius:11px; padding:8px 10px; background:var(--ss-surface-2); }
+        .rl-row.ok{ border-left:4px solid var(--ss-sage); }
+        .rl-row.nr{ border-left:4px solid var(--ss-gold); }
+        .rl-rn{ font-size:13.5px; color:var(--ss-ink); }
+        .rl-rs{ font-size:12px; color:var(--ss-muted); }
+        .rl-ok{ font-size:13px; font-weight:800; color:var(--ss-sage); }
+        .rl-said{ font-size:13px; color:var(--ss-ink-soft); font-style:italic; margin-top:6px; }
+        .rl-ci.ok{ border-left:4px solid var(--ss-sage); }
+        .rl-ci.nr{ border-left:4px solid var(--ss-gold); }
+        .rl-pre{ white-space:pre-wrap; font-size:12px; line-height:1.45; color:var(--ss-ink); background:var(--ss-surface); border:1px solid var(--ss-line-2); border-radius:10px; padding:10px; margin-top:6px; max-height:280px; overflow:auto; font-family:'Inter',sans-serif; }
+        .rl-grid3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:6px; }
+        @media (max-width:520px){ .rl-grid3{ grid-template-columns:1fr; } }
+        .rl-dt{ font-weight:800; font-size:14px; color:var(--ss-ink); }
+        .rl-chain{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:8px; }
+        .rl-chip{ font-size:11.5px; font-weight:800; padding:4px 9px; border-radius:99px; border:1px solid var(--ss-line-2); color:var(--ss-muted); background:var(--ss-surface); font-family:'Inter',sans-serif; }
+        .rl-chip.done{ color:#fff; background:var(--ss-sage); border-color:var(--ss-sage); }
+        .rl-chip.go{ color:var(--ss-ink); background:var(--ss-gold-wash); border-color:var(--ss-gold); cursor:pointer; }
+        .rl-arr{ color:var(--ss-muted); font-size:12px; }
+        .rl-set{ display:grid; grid-template-columns:1.1fr 1.4fr 1fr; gap:6px; align-items:center; }
+        @media (max-width:560px){ .rl-set{ grid-template-columns:1fr; } }
         /* phones: the tabs become a bar at the bottom, like Option B */
         .tabchip .ts{ display:none; }
         @media(max-width:640px){
@@ -4189,6 +4244,8 @@
                         </div>
                     </div>
                 </div>
+
+                ${relayStripHTML()}
 
                 <!-- KPI headline strip -->
                 ${(() => { const ws = wkStats(wkKeyFor(0), weekFilter); const tile = (v, lab, col) => `<div class="rounded-2xl p-4 text-center" style="background:var(--ss-surface);border:1px solid var(--ss-line-2);border-top:3px solid ${col};"><div class="text-3xl font-black" style="color:${col};">${v}</div><div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ss-muted);">${lab}</div></div>`;
@@ -7844,6 +7901,444 @@
         }
         // keep "sent" dates in step across devices
         onValue(ref(database, 'trackerExtras/auxSent'), snap => { state.auxSent = snap.val() || {}; });
+
+        // ═══════════ v7 · Weekly relay: ward missionaries → secretaries → Loa → Inoke → presidents → Talo → bishopric, and back down ═══════════
+        const RL_LANES = {
+            rs: { k:'rs', label:'Relief Society side', e:'🌸', orgs:['Relief Society','Young Women','Young Single Adults','Primary'], sec:'jamie', pres:'rsPres' },
+            eq: { k:'eq', label:'Elders Quorum side', e:'⚡', orgs:['Elders Quorum','Young Men','Sunday School'], sec:'alfred', pres:'eqPres' }
+        };
+        const RL_ORGS = [...RL_LANES.rs.orgs, ...RL_LANES.eq.orgs];
+        const RL_DEF = {
+            names: { jamie:"Jamie Te'o", alfred:'Alfred Seui', loa:'Loa', inoke:'Inoke', rsPres:'Heilala Taumoefolau', eqPres:'Filipe Fa', exec:'Talo Vaivaka', bishopric:'Bishop Isikeli Lutui · Lisiate Fevaleaki · Setefano Malietulua' },
+            phones: {}, execEmail: '', secCode: 'r24sec',
+            due: { wm:{ d:5, t:'20:00' }, sec:{ d:6, t:'12:00' }, loa:{ d:6, t:'17:00' }, inoke:{ d:6, t:'19:00' }, pres:{ d:6, t:'21:00' } }
+        };
+        const RL_STEP_NAMES = { wm:'Ward missionaries check in', sec:'Secretaries close their lanes', loa:'Loa confirms the tracker', inoke:'Inoke sends both reports', pres:'Presidents email Talo' };
+        const RL_CHAIN = [['inoke','Inoke'], ['loa','Loa'], ['sec','Secretary'], ['wm','Ward missionary → auxiliary']];
+        state.relay = state.relay || {};
+        let rlTFH = '';   // Temple & Family History numbers: typed by the EQ president each week, never saved to the shared tracker
+
+        const rlCfg = () => { const s = (state.relay || {}).settings || {}; return { ...RL_DEF, ...s, names: { ...RL_DEF.names, ...(s.names || {}) }, phones: { ...(s.phones || {}) }, due: { ...RL_DEF.due, ...(s.due || {}) } }; };
+        const rlName = k => rlCfg().names[k] || '';
+        const rlFirst = k => firstName(rlName(k));
+        const rlKey = () => wkKeyFor(state.relayOff || 0);
+        const rlWeek = key => (((state.relay || {}).weeks || {})[key || rlKey()]) || {};
+        const rlAuxSlug = a => String(a).replace(/[^A-Za-z]/g, '');
+        function rlDue(step, key) {
+            const c = rlCfg().due[step] || RL_DEF.due[step];
+            const d = parseLocalDate(key || rlKey()); d.setDate(d.getDate() + (+c.d));
+            const [h, m] = String(c.t || '20:00').split(':'); d.setHours(+h || 0, +m || 0, 0, 0); return d;
+        }
+        const rlTime = d => d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' }).replace(':00', '').replace(' ', ' ');
+        const rlDueLabel = (step, key) => { const d = rlDue(step, key); return d.toLocaleDateString('en-US', { weekday:'short' }) + ' ' + rlTime(d); };
+        const rlAt = ts => ts ? new Date(ts).toLocaleDateString('en-US', { weekday:'short' }) + ' ' + rlTime(new Date(ts)) : '';
+        const rlLatest = arr => { const v = Math.max(0, ...arr.map(x => (x && x.at) || 0)); return v || null; };
+
+        // keep a nested copy in state and save just that one item (old open phones can never erase it)
+        function rlPut(path, val) {
+            const parts = path.split('/'); let o = state.relay = state.relay || {};
+            for (let i = 0; i < parts.length - 1; i++) { o[parts[i]] = (o[parts[i]] && typeof o[parts[i]] === 'object') ? o[parts[i]] : {}; o = o[parts[i]]; }
+            if (val === null || val === undefined) delete o[parts[parts.length - 1]]; else o[parts[parts.length - 1]] = val;
+            return xSet('relay/' + path, val === undefined ? null : val);
+        }
+        onValue(ref(database, 'trackerExtras/relay'), snap => { state.relay = snap.val() || {}; softRender(); rlRefresh(); });
+
+        // ── who covers what ──
+        function rlPairs(lane) {
+            const L = RL_LANES[lane], out = [];
+            (state.wardMissionaries || []).forEach(m => (m.auxes || []).forEach(a => { if (L.orgs.includes(a)) out.push({ m, aux: a, id: m.id + '__' + rlAuxSlug(a) }); }));
+            return out;
+        }
+        const rlUncovered = lane => RL_LANES[lane].orgs.filter(o => !(state.wardMissionaries || []).some(m => (m.auxes || []).includes(o)));
+        function rlLaneStat(lane, key) {
+            const w = rlWeek(key), ci = w.checkins || {}, pairs = rlPairs(lane);
+            return { pairs, done: pairs.filter(p => ci[p.id]), ci, complete: (w.lanes || {})[lane] };
+        }
+        const rlDirs = () => Object.entries((state.relay || {}).directions || {}).map(([id, d]) => ({ id, ...d, chain: d.chain || {} })).sort((a, b) => (b.at || 0) - (a.at || 0));
+        const rlNextKey = key => { const d = parseLocalDate(key); d.setDate(d.getDate() + 7); return ymd(d); };
+        const rlPrevKey = key => { const d = parseLocalDate(key); d.setDate(d.getDate() - 7); return ymd(d); };
+        const rlDirTouchesLane = (d, lane) => d.side === 'both' || d.side === lane || (d.aux && RL_LANES[lane].orgs.includes(d.aux));
+        const rlDirTouchesWM = (d, m) => d.aux ? (m.auxes || []).includes(d.aux) : (m.auxes || []).some(a => d.side === 'both' ? RL_ORGS.includes(a) : (RL_LANES[d.side] || { orgs: [] }).orgs.includes(a));
+        function rlChainLabel(d) {
+            const c = d.chain || {};
+            const next = RL_CHAIN.find(([k]) => !c[k]);
+            return next ? t2('', 'waiting on ') + (next[0] === 'sec' ? t2('', 'the secretary') : next[0] === 'wm' ? t2('', 'the ward missionary') : rlFirst(next[0])) : '✓ ' + t2('', 'reached the auxiliary');
+        }
+
+        // ── the six steps ──
+        function rlSteps(key) {
+            key = key || rlKey(); const w = rlWeek(key), now = new Date();
+            const rs = rlLaneStat('rs', key), eq = rlLaneStat('eq', key);
+            const tot = rs.pairs.length + eq.pairs.length, dn = rs.done.length + eq.done.length;
+            const st = (done, step, at) => ({ done: !!done, at, late: !done && now > rlDue(step, key), due: rlDueLabel(step, key) });
+            const dirs = rlDirs().filter(d => d.respondsTo === key);
+            const bishDone = dirs.length || w.bishNone;
+            return [
+                { k:'wm', who: t2('Kau faifekau ʻuōti', 'Ward missionaries'), what: tot ? `${dn} / ${tot} ${t2('', 'check-ins')}` : t2('', 'No assignments yet'), ...st(tot && dn >= tot, 'wm', rlLatest(Object.values(w.checkins || {}))) },
+                { k:'sec', who: `${rlFirst('jamie')} & ${rlFirst('alfred')}`, what: `RS ${rs.complete ? '✓' : '…'} · EQ ${eq.complete ? '✓' : '…'}`, ...st(rs.complete && eq.complete, 'sec', rlLatest([rs.complete, eq.complete])) },
+                { k:'loa', who: rlName('loa'), what: t2('', 'Tracker is current'), ...st(w.loa, 'loa', w.loa && w.loa.at) },
+                { k:'inoke', who: rlName('inoke'), what: `RS ${w.inoke && w.inoke.rs ? '✓' : '…'} · EQ ${w.inoke && w.inoke.eq ? '✓' : '…'}`, ...st(w.inoke && w.inoke.rs && w.inoke.eq, 'inoke', rlLatest([w.inoke && w.inoke.rs, w.inoke && w.inoke.eq])) },
+                { k:'pres', who: t2('', 'Presidents → ') + rlFirst('exec'), what: `${rlFirst('rsPres')} ${w.pres && w.pres.rs ? '✓' : '…'} · ${rlFirst('eqPres')} ${w.pres && w.pres.eq ? '✓' : '…'}`, ...st(w.pres && w.pres.rs && w.pres.eq, 'pres', rlLatest([w.pres && w.pres.rs, w.pres && w.pres.eq])) },
+                { k:'bish', who: t2('Pīsopeliki', 'Bishopric'), what: dirs.length ? `${dirs.length} ${t2('', dirs.length === 1 ? 'direction' : 'directions')}` : w.bishNone ? t2('', 'No new direction') : t2('', 'Waiting to hear back'), done: !!bishDone, late: false, at: rlLatest(dirs), due: t2('', 'time varies') }
+            ];
+        }
+
+        // ── strip at the top of This Week ──
+        function relayStripHTML() {
+            const key = rlKey(), off = state.relayOff || 0, steps = rlSteps(key);
+            const openDirs = rlDirs().filter(d => !d.chain.wm);
+            const lateN = steps.filter(s => s.late).length;
+            return `<div class="rl-wrap">
+                <div class="rl-head">
+                    <div class="min-w-0">
+                        <div class="rl-k">🔁 ${t2('Lele ʻo e Lipooti', 'Weekly relay')} · ${t2('', 'week of')} ${wkRange(key)}${off ? ` <span class="rl-past">${t2('', 'past week')}</span>` : ''}</div>
+                        <div class="rl-s">${lateN ? `<b style="color:var(--ss-red);">⚠️ ${lateN} ${t2('', lateN === 1 ? 'step is late' : 'steps are late')}</b> · ` : ''}${t2('', 'The report goes up, step by step, and the bishopric’s direction comes back down the same way.')}</div>
+                    </div>
+                    <div class="rl-nav">
+                        <button class="wk-btn sm" onclick="rlShift(-1)" title="${t2('', 'Earlier week')}" aria-label="Earlier week">‹</button>
+                        ${off ? `<button class="wk-btn sm" onclick="rlShift(0)">${t2('', 'This week')} ›</button>` : ''}
+                    </div>
+                </div>
+                <div class="rl-steps">${steps.map((s, i) => `<button class="rl-step ${s.done ? 'done' : s.late ? 'late' : ''}" onclick="rlOpenStep('${s.k}')">
+                    <div class="rl-n">${s.done ? '✓' : i + 1}</div>
+                    <div class="rl-w">${esc(s.who)}</div>
+                    <div class="rl-x">${esc(s.what)}</div>
+                    <div class="rl-d">${s.done ? (s.at ? rlAt(s.at) : t2('', 'done')) : s.late ? '⚠️ ' + t2('', 'late · due ') + s.due : t2('', 'due ') + s.due}</div>
+                </button>`).join('')}</div>
+                ${openDirs.length ? `<div class="rl-dirs" onclick="rlOpen('lead','bish')"><div class="rl-dh">📣 ${t2('', 'Bishopric direction on its way down')} · ${openDirs.length}</div>${openDirs.slice(0, 3).map(d => `<div class="rl-dl">• ${esc(d.text)} <span>— ${esc(rlChainLabel(d))}</span></div>`).join('')}</div>` : ''}
+                <div class="rl-actions">
+                    <button class="wk-btn gold" onclick="rlOpen('me')">🙋 ${t2('', 'My check-ins')}</button>
+                    <button class="wk-btn" onclick="rlOpen('sec')">🗂️ ${t2('', 'Secretary lanes')}</button>
+                    <button class="wk-btn" onclick="rlOpen('lead')">🔐 ${t2('', 'Leader steps')}</button>
+                </div>
+            </div>`;
+        }
+        window.rlShift = d => { state.relayOff = d === 0 ? 0 : Math.min(0, (state.relayOff || 0) + d); render(); };
+        window.rlOpenStep = k => rlOpen(k === 'wm' ? 'me' : k === 'sec' ? 'sec' : 'lead', k);
+
+        // ── access ──
+        function rlSecOk() {
+            if (leaderUnlocked()) return true;
+            try { if (localStorage.getItem('f5_sec') === '1') return true; } catch (e) { if (window.__sec) return true; }
+            const code = prompt(t2('', 'Enter the secretary code:'));
+            if (code === null) return false;
+            const c = code.trim().toLowerCase();
+            if (c === LEADER_CODE) { try { localStorage.setItem('f5_leader', '1'); } catch (e) { window.__leader = true; } return true; }
+            if (c !== String(rlCfg().secCode || RL_DEF.secCode).trim().toLowerCase()) { showSaveMessage(t2('🔒 Fika hala', '🔒 Wrong code')); return false; }
+            try { localStorage.setItem('f5_sec', '1'); } catch (e) { window.__sec = true; }
+            return true;
+        }
+        window.rlOpen = (view, focus) => {
+            if (view === 'sec' && !rlSecOk()) return;
+            if ((view === 'lead' || view === 'set') && !askLeaderCode()) return;
+            state.rlView = view; state.rlFocus = focus || '';
+            wkModalShell(rlModalHTML());
+            if (focus) setTimeout(() => document.getElementById('rl-' + focus)?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+        };
+        function rlRefresh() {
+            if (!document.getElementById('rlMark')) return;
+            const a = document.activeElement;
+            if (a && document.getElementById('wkModal')?.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;   // don't yank the box someone is typing in
+            const b = document.querySelector('#wkModal .wk-mb'), y = b ? b.scrollTop : 0;
+            wkModalShell(rlModalHTML());
+            const b2 = document.querySelector('#wkModal .wk-mb'); if (b2) b2.scrollTop = y;
+        }
+        const rlRedraw = () => { const b = document.querySelector('#wkModal .wk-mb'), y = b ? b.scrollTop : 0; wkModalShell(rlModalHTML()); const b2 = document.querySelector('#wkModal .wk-mb'); if (b2) b2.scrollTop = y; render(); };
+        function rlModalHTML() {
+            const v = state.rlView, key = rlKey();
+            const titles = { me: ['🙋', t2('', 'My check-ins')], sec: ['🗂️', t2('', 'Secretary lanes')], lead: ['🔐', t2('', 'Leader steps')], set: ['⚙️', t2('', 'Relay settings')] };
+            const [ic, ti] = titles[v] || titles.me;
+            const body = v === 'sec' ? rlSecHTML(key) : v === 'lead' ? rlLeadHTML(key) : v === 'set' ? rlSetHTML() : rlMeHTML(key);
+            return `<div id="rlMark" hidden></div>
+                <div class="wk-mh"><div><div class="wk-mk">🔁 ${t2('', 'Weekly relay')} · ${wkRange(key)}</div><div class="wk-mt">${ic} ${ti}</div></div><button class="wk-x" onclick="wkClose()">✕</button></div>
+                <div class="wk-mb rl-mb">${body}</div>
+                <div class="wk-mf">${v === 'set' ? `<button class="wk-btn" onclick="rlOpen('lead')">← ${t2('', 'Back')}</button><button class="wk-btn gold" onclick="rlSaveSettings()">💾 ${t2('', 'Save settings')}</button>` : `<button class="wk-btn" onclick="wkClose()">${t('Close')}</button>`}</div>`;
+        }
+
+        // ── WhatsApp / email helpers ──
+        function rlWA(phoneKey, text) {
+            let d = String(rlCfg().phones[phoneKey] || '').replace(/\D/g, '');
+            if (d.length === 10) d = '1' + d;
+            if (!d && navigator.share) { navigator.share({ text }).catch(() => {}); return; }
+            window.open('https://wa.me/' + d + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        }
+        function rlWAraw(phone, text) {
+            let d = String(phone || '').replace(/\D/g, ''); if (d.length === 10) d = '1' + d;
+            window.open('https://wa.me/' + d + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        }
+        const rlCopy = (text, msg) => navigator.clipboard.writeText(text).then(() => showSaveMessage('✓ ' + (msg || t2('Kuo kopi', 'Copied'))));
+        const rlLink = () => location.origin + location.pathname + '#thisweek';
+
+        // ═════ 1 · Ward missionaries: my check-ins (no code) ═════
+        function rlMyId() { try { return localStorage.getItem('f5_rlMe') || ''; } catch (e) { return window.__rlMe || ''; } }
+        window.rlSetMe = id => { try { localStorage.setItem('f5_rlMe', id); } catch (e) { window.__rlMe = id; } rlRedraw(); };
+        function rlMeHTML(key) {
+            const wms = state.wardMissionaries || [], m = wms.find(x => x.id === rlMyId()), w = rlWeek(key), ci = w.checkins || {};
+            if (!wms.length) return `<div class="rl-empty">${t2('', 'No ward missionaries are set up yet. A leader adds them in Leadership → Ward Missionaries, with the auxiliaries each one follows up with.')}</div>`;
+            const pick = `<label class="hud-lbl" for="rlMe">${t2('', 'Who are you?')}</label>
+                <select id="rlMe" class="ss-input" onchange="rlSetMe(this.value)"><option value="">${t2('', 'Pick your name…')}</option>${wms.map(x => `<option value="${x.id}" ${m && m.id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+            if (!m) return pick;
+            const mine = (m.auxes || []).filter(a => RL_ORGS.includes(a));
+            const dirs = rlDirs().filter(d => d.chain.sec && !d.chain.wm && rlDirTouchesWM(d, m));
+            return `${pick}
+                <div class="rl-note">⏰ ${t2('', 'Check with each of your auxiliaries and log it here by')} <b>${rlDueLabel('wm', key)}</b> — ${t2('', 'even if they have an event on Saturday.')}</div>
+                ${dirs.length ? `<div class="rl-sec"><h4>📣 ${t2('', 'Bishopric direction to share with your auxiliaries')}</h4>${dirs.map(d => rlDirCardHTML(d, ['wm'])).join('')}</div>` : ''}
+                ${mine.length ? mine.map(a => {
+                    const id = m.id + '__' + rlAuxSlug(a), c = ci[id], lane = RL_LANES.rs.orgs.includes(a) ? 'rs' : 'eq';
+                    return `<div class="aux-card rl-ci ${c ? (c.status === 'noreach' ? 'nr' : 'ok') : ''}">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div><div class="ah">${auxEmoji(a)} ${esc(a)}</div><div class="as">${t2('', 'Reports to')} ${esc(rlName(RL_LANES[lane].sec))}</div></div>
+                            ${c ? `<div class="rl-ok">${c.status === 'noreach' ? '📵 ' + t2('', 'Couldn’t reach them') : '✅ ' + t2('', 'Checked in')} · ${rlAt(c.at)}</div>` : ''}
+                        </div>
+                        ${c ? `${c.note ? `<div class="rl-said">“${esc(c.note)}”</div>` : ''}<button class="ab-mini" style="margin-top:8px;" onclick="rlUncheck('${id}')">↩️ ${t2('', 'Undo')}</button>`
+                        : `<textarea id="rlN_${id}" class="ss-input" rows="2" style="margin-top:8px;" placeholder="${t2('', 'What did they say? Were this week’s tasks done?')}"></textarea>
+                        <div class="flex gap-2 flex-wrap" style="margin-top:8px;">
+                            <button class="wk-btn green" onclick="rlCheck('${id}','done')">✅ ${t2('', 'Checked with them')}</button>
+                            <button class="wk-btn" onclick="rlCheck('${id}','noreach')">📵 ${t2('', 'Couldn’t reach them')}</button>
+                        </div>`}
+                    </div>`; }).join('') : `<div class="rl-empty">${t2('', 'You aren’t assigned to an auxiliary yet. Ask a leader to add yours in Leadership → Ward Missionaries.')}</div>`}`;
+        }
+        function rlWhoForPair(id) { const [mid] = id.split('__'); return (state.wardMissionaries || []).find(x => x.id === mid); }
+        window.rlCheck = (id, status, by) => {
+            const m = rlWhoForPair(id), note = (document.getElementById('rlN_' + id)?.value || '').trim();
+            const rec = { status, note, at: Date.now(), by: by || (m ? m.name : '') };
+            rlPut(`weeks/${rlKey()}/checkins/${id}`, rec);
+            showSaveMessage(status === 'noreach' ? '📵 ' + t2('', 'Logged — your secretary will see it') : '✅ ' + t2('', 'Check-in logged'));
+            rlRedraw();
+        };
+        window.rlUncheck = id => { rlPut(`weeks/${rlKey()}/checkins/${id}`, null); rlRedraw(); };
+
+        // ═════ 2 · Secretaries: lanes (secretary code) ═════
+        function rlSecHTML(key) {
+            const lane = state.rlLane || 'rs', L = RL_LANES[lane], s = rlLaneStat(lane, key), un = rlUncovered(lane);
+            const tabs = Object.values(RL_LANES).map(x => { const ls = rlLaneStat(x.k, key); return `<button class="ab-mini ${x.k === lane ? 'on' : ''}" onclick="state.rlLane='${x.k}';rlRedraw()">${x.e} ${x.label} · ${esc(rlFirst(x.sec))} ${ls.complete ? '✓' : `${ls.done.length}/${ls.pairs.length}`}</button>`; }).join('');
+            const dirs = rlDirs().filter(d => d.chain.loa && !d.chain.sec && rlDirTouchesLane(d, lane));
+            const late = !s.complete && new Date() > rlDue('sec', key);
+            return `<div class="flex gap-2 flex-wrap">${tabs}</div>
+                <div class="rl-note">⏰ ${esc(rlName(L.sec))} ${t2('', 'reports this lane to')} ${esc(rlName('loa'))} ${t2('', 'by')} <b>${rlDueLabel('sec', key)}</b>. ${t2('', 'Ward missionaries are due')} ${rlDueLabel('wm', key)}.${late ? ` <b style="color:var(--ss-red);">⚠️ ${t2('', 'Late')}</b>` : ''}</div>
+                ${dirs.length ? `<div class="rl-sec"><h4>📣 ${t2('', 'Bishopric direction to pass to your ward missionaries')}</h4>${dirs.map(d => rlDirCardHTML(d, ['sec'])).join('')}</div>` : ''}
+                ${un.length ? `<div class="rl-warn">⚠️ ${t2('', 'No ward missionary is assigned to')} ${un.map(esc).join(', ')}. ${t2('', 'A leader can assign one in Leadership → Ward Missionaries.')}</div>` : ''}
+                <div class="rl-sec"><h4>${L.e} ${t2('', 'Check-ins')} · ${s.done.length} / ${s.pairs.length}</h4>
+                ${s.pairs.length ? s.pairs.map(p => { const c = s.ci[p.id]; return `<div class="rl-row ${c ? (c.status === 'noreach' ? 'nr' : 'ok') : ''}">
+                    <div class="min-w-0 flex-1">
+                        <div class="rl-rn"><b>${esc(p.m.name)}</b> → ${auxEmoji(p.aux)} ${esc(p.aux)}</div>
+                        <div class="rl-rs">${c ? `${c.status === 'noreach' ? '📵 ' + t2('', 'couldn’t reach them') : '✅ ' + t2('', 'checked in')} · ${rlAt(c.at)}${c.by && c.by !== p.m.name ? ' · ' + t2('', 'logged by ') + esc(c.by) : ''}${c.note ? ` — “${esc(c.note)}”` : ''}` : '⏳ ' + t2('', 'not yet')}</div>
+                    </div>
+                    ${c ? '' : `<div class="flex gap-1.5 flex-wrap justify-end">
+                        <button class="wk-btn sm gold" onclick="rlRemind('${p.m.id}','${lane}')">📱 ${t2('', 'Remind')}</button>
+                        <button class="wk-btn sm" onclick="rlCheck('${p.id}','done','${esc(rlName(L.sec)).replace(/'/g, '’')}')" title="${t2('', 'They told you in person or by text')}">✓ ${t2('', 'Mark')}</button>
+                    </div>`}
+                </div>`; }).join('') : `<div class="rl-empty">${t2('', 'No ward missionary is assigned to this side yet.')}</div>`}
+                </div>
+                <div class="rl-sec"><h4>📤 ${t2('', 'Report this lane to')} ${esc(rlName('loa'))}</h4>
+                ${s.complete ? `<div class="rl-ok">✅ ${t2('', 'Lane closed')} · ${rlAt(s.complete.at)}${s.complete.by ? ' · ' + esc(s.complete.by) : ''}</div>${s.complete.note ? `<div class="rl-said">“${esc(s.complete.note)}”</div>` : ''}
+                    <div class="flex gap-2 flex-wrap" style="margin-top:8px;"><button class="wk-btn sm" onclick="rlLaneSend('${lane}',true)">📱 ${t2('', 'Send again')}</button><button class="ab-mini" onclick="rlLaneUndo('${lane}')">↩️ ${t2('', 'Reopen lane')}</button></div>`
+                : `<textarea id="rlLaneNote" class="ss-input" rows="2" placeholder="${t2('', 'Anything Loa should know — e.g. YM activity is Saturday, results to follow')}"></textarea>
+                    <button class="wk-btn gold" style="margin-top:8px;" onclick="rlLaneSend('${lane}')">✅ ${t2('', 'Close this lane and tell')} ${esc(rlFirst('loa'))}</button>
+                    ${s.done.length < s.pairs.length ? `<div class="rl-rs" style="margin-top:6px;">${s.pairs.length - s.done.length} ${t2('', 'check-in(s) still missing — you can still close the lane; they’ll show as missing.')}</div>` : ''}`}
+                </div>`;
+        }
+        window.rlRemind = (mid, lane) => {
+            const m = (state.wardMissionaries || []).find(x => x.id === mid); if (!m) return;
+            const L = RL_LANES[lane], key = rlKey(), ci = rlWeek(key).checkins || {};
+            const left = (m.auxes || []).filter(a => L.orgs.includes(a) && !ci[m.id + '__' + rlAuxSlug(a)]);
+            const text = `Hi ${firstName(m.name)}! 🐑 Friendly reminder — please check in with ${left.join(' and ') || 'your auxiliaries'} and log it in The One by ${rlDueLabel('wm', key)}: did this week's tasks get done?\n\nTap "My check-ins" on This Week: ${rlLink()}\n\nThank you! — ${rlName(L.sec)}`;
+            rlWAraw(m.phone, text);
+        };
+        function rlLaneText(lane, key) {
+            const L = RL_LANES[lane], s = rlLaneStat(lane, key), c = s.complete || {};
+            let t = `🐑 The One — ${L.label} lane is in\nWeek of ${wkRange(key)}\n\n`;
+            t += `Check-ins: ${s.done.length} of ${s.pairs.length}\n`;
+            s.pairs.forEach(p => { const x = s.ci[p.id]; t += `${x ? (x.status === 'noreach' ? '📵' : '✅') : '⏳'} ${p.m.name} → ${p.aux}${x && x.note ? ' — ' + x.note : x ? '' : ' (missing)'}\n`; });
+            const un = rlUncovered(lane); if (un.length) t += `⚠️ No ward missionary for: ${un.join(', ')}\n`;
+            if (c.note) t += `\nNote: ${c.note}\n`;
+            return t + `\nTracker: ${rlLink()}`;
+        }
+        window.rlLaneSend = (lane, again) => {
+            const key = rlKey();
+            if (!again) {
+                const note = (document.getElementById('rlLaneNote')?.value || '').trim();
+                rlPut(`weeks/${key}/lanes/${lane}`, { at: Date.now(), by: leaderUnlocked() ? '' : rlName(RL_LANES[lane].sec), note });
+            }
+            rlWA('loa', rlLaneText(lane, key)); rlRedraw();
+        };
+        window.rlLaneUndo = lane => { rlPut(`weeks/${rlKey()}/lanes/${lane}`, null); rlRedraw(); };
+
+        // ═════ 3–6 · Leaders ═════
+        function rlStepHead(id, n, title, due, done, extra) {
+            const late = !done && due && new Date() > due.d;
+            return `<div class="rl-sh" id="rl-${id}"><span class="rl-n ${done ? 'done' : late ? 'late' : ''}">${done ? '✓' : n}</span><div><div class="rl-st">${title}</div><div class="rl-rs">${due ? (late ? '⚠️ ' + t2('', 'Late — was due ') : t2('', 'Due ')) + due.l : ''}${extra || ''}</div></div></div>`;
+        }
+        function rlOrgLines(org, key) {
+            const g = auxReportData().find(r => r.k === org) || { people: [], needs: [], withPoa: [], planned: [] };
+            const done = g.people.reduce((n, x) => n + x.items.filter(i => i.status === 'done').length, 0);
+            const plan = g.people.reduce((n, x) => n + x.items.filter(i => (i.status || 'plan') === 'plan').length, 0);
+            const miss = g.people.reduce((n, x) => n + (x.missed || []).length, 0);
+            const ci = rlWeek(key).checkins || {};
+            const pairs = (state.wardMissionaries || []).filter(m => (m.auxes || []).includes(org)).map(m => ({ m, c: ci[m.id + '__' + rlAuxSlug(org)] }));
+            return { g, done, plan, miss, pairs };
+        }
+        function rlReportText(lane, key, forTalo) {
+            const L = RL_LANES[lane], w = rlWeek(key), s = rlLaneStat(lane, key);
+            let t = `🐑 The One — Weekly missionary report\n${L.label} · week of ${wkRange(key)}\n${forTalo ? `From ${rlName(L.pres)} to ${rlName('exec')}, for the bishopric` : `From ${rlName('inoke')} to ${rlName(L.pres)}`}\n`;
+            L.orgs.forEach(org => {
+                const o = rlOrgLines(org, key);
+                t += `\n${auxEmoji(org)} ${org.toUpperCase()}\n`;
+                t += o.pairs.length ? o.pairs.map(p => `• Ward missionary: ${p.m.name} ${p.c ? (p.c.status === 'noreach' ? '📵 couldn’t reach them' : '✅ checked in') + (p.c.note ? ' — ' + p.c.note : '') : '⏳ no check-in'}`).join('\n') + '\n' : '• No ward missionary assigned\n';
+                t += `• People: ${o.g.people.length} · tasks done ${o.done} · still planned ${o.plan} · not done ${o.miss}\n`;
+                if (o.g.needs.length) t += `• Needs a plan of action: ${o.g.needs.map(x => x.p.name).join(', ')}\n`;
+                if (o.g.withPoa.length) t += `• Plan of action received: ${o.g.withPoa.map(x => `${x.p.name} (${x.poa})`).join('; ')}\n`;
+            });
+            if (s.complete && s.complete.note) t += `\nSecretary’s note: ${s.complete.note}\n`;
+            if (w.satNote) t += `\nSaturday events: ${w.satNote}\n`;
+            const open = rlDirs().filter(d => !d.chain.wm && rlDirTouchesLane(d, lane));
+            if (open.length) t += `\nBishopric direction still being carried out:\n${open.map(d => `• ${d.text} — ${rlChainLabel(d)}`).join('\n')}\n`;
+            return t;
+        }
+        function rlLeadHTML(key) {
+            const w = rlWeek(key), rs = rlLaneStat('rs', key), eq = rlLaneStat('eq', key), cfg = rlCfg();
+            const D = k => ({ d: rlDue(k, key), l: rlDueLabel(k, key) });
+            const laneLine = (lane, s) => `<div class="rl-row ${s.complete ? 'ok' : ''}"><div class="min-w-0 flex-1"><div class="rl-rn">${RL_LANES[lane].e} <b>${RL_LANES[lane].label}</b> · ${esc(rlName(RL_LANES[lane].sec))}</div><div class="rl-rs">${s.complete ? '✅ ' + t2('', 'closed') + ' ' + rlAt(s.complete.at) : '⏳ ' + t2('', 'open')} · ${s.done.length}/${s.pairs.length} ${t2('', 'check-ins')}${s.complete && s.complete.note ? ` — “${esc(s.complete.note)}”` : ''}</div></div></div>`;
+            const repBtns = lane => { const L = RL_LANES[lane], sent = w.inoke && w.inoke[lane]; return `<div class="aux-card">
+                <div class="flex items-center justify-between gap-2 flex-wrap"><div><div class="ah">${L.e} ${L.label} → ${esc(rlName(L.pres))}</div><div class="as">${sent ? '📨 ' + t2('', 'sent') + ' ' + rlAt(sent.at) : t2('', 'not sent yet')}</div></div>
+                <div class="flex gap-1.5 flex-wrap"><button class="wk-btn sm gold" onclick="rlInokeSend('${lane}')">📱 ${t2('', 'Send')}</button><button class="wk-btn sm" onclick="rlInokeCopy('${lane}')">📋 ${t2('', 'Copy')}</button>${sent ? `<button class="ab-mini" onclick="rlUnmark('inoke','${lane}')">↩️</button>` : ''}</div></div>
+                <details style="margin-top:8px;"><summary class="rl-rs" style="cursor:pointer;">${t2('', 'Preview the report')}</summary><pre class="rl-pre">${esc(rlReportText(lane, key))}</pre></details></div>`; };
+            const presCard = lane => { const L = RL_LANES[lane], sent = w.pres && w.pres[lane], note = ((w.presNote || {})[lane]) || ''; return `<div class="aux-card">
+                <div class="flex items-center justify-between gap-2 flex-wrap"><div><div class="ah">${L.e} ${esc(rlName(L.pres))} → ${esc(rlName('exec'))}</div><div class="as">${sent ? '✉️ ' + t2('', 'emailed') + ' ' + rlAt(sent.at) : t2('', 'not sent yet')}</div></div>
+                ${sent ? `<button class="ab-mini" onclick="rlUnmark('pres','${lane}')">↩️ ${t2('', 'Undo')}</button>` : ''}</div>
+                <label class="hud-lbl" for="rlPN_${lane}" style="display:block;margin-top:8px;">${t2('', 'Your notes for the bishopric')}</label>
+                <textarea id="rlPN_${lane}" class="ss-input" rows="2" onchange="rlPut('weeks/${key}/presNote/${lane}', this.value.trim() || null)" placeholder="${t2('', 'Highlights, needs, anything you want the bishopric to weigh in on')}">${esc(note)}</textarea>
+                ${lane === 'eq' ? `<label class="hud-lbl" for="rlTFH" style="display:block;margin-top:8px;">🌳 ${t2('', 'Temple & Family History')} <span class="rl-rs">· ${t2('', 'typed by you each week, never saved to the tracker')}</span></label>
+                <textarea id="rlTFH" class="ss-input" rows="2" oninput="rlSetTFH(this.value)" placeholder="${t2('', 'Your numbers for this week')}">${esc(rlTFH)}</textarea>` : ''}
+                <div class="flex gap-2 flex-wrap" style="margin-top:8px;"><button class="wk-btn gold" onclick="rlPresEmail('${lane}')">✉️ ${t2('', 'Email')} ${esc(rlFirst('exec'))}</button><button class="wk-btn" onclick="rlPresCopy('${lane}')">📋 ${t2('', 'Copy')}</button></div>
+                ${cfg.execEmail ? '' : `<div class="rl-rs" style="margin-top:6px;">💡 ${t2('', 'Add Talo’s email in Relay settings so this opens addressed to him.')}</div>`}</div>`; };
+            const dirs = rlDirs(), open = dirs.filter(d => !d.chain.wm), closed = dirs.filter(d => d.chain.wm).slice(0, 5);
+            const respondsTo = rlPrevKey(wkKeyFor(0)), prevW = rlWeek(respondsTo);
+            return `
+                <div class="rl-sec">${rlStepHead('loa', 3, `${esc(rlName('loa'))} ${t2('', 'confirms the tracker is current')}`, D('loa'), w.loa)}
+                    ${laneLine('rs', rs)}${laneLine('eq', eq)}
+                    <label class="hud-lbl" for="rlSat" style="display:block;margin-top:10px;">🗓️ ${t2('', 'Saturday events — results to add before sending')}</label>
+                    <textarea id="rlSat" class="ss-input" rows="2" onchange="rlPut('weeks/${key}/satNote', this.value.trim() || null)" placeholder="${t2('', 'e.g. YW activity went well — 3 friends came; Primary event moved to next week')}">${esc(w.satNote || '')}</textarea>
+                    ${w.loa ? `<div class="rl-ok" style="margin-top:8px;">✅ ${t2('', 'Confirmed')} · ${rlAt(w.loa.at)}</div><div class="flex gap-2 flex-wrap" style="margin-top:8px;"><button class="wk-btn sm" onclick="rlLoaSend(true)">📱 ${t2('', 'Tell')} ${esc(rlFirst('inoke'))} ${t2('', 'again')}</button><button class="ab-mini" onclick="rlUnmark('loa')">↩️ ${t2('', 'Undo')}</button></div>`
+                    : `<button class="wk-btn gold" style="margin-top:8px;" onclick="rlLoaSend()">✅ ${t2('', 'Tracker is current — tell')} ${esc(rlFirst('inoke'))}</button>`}
+                </div>
+                <div class="rl-sec">${rlStepHead('inoke', 4, `${esc(rlName('inoke'))} ${t2('', 'sends both reports')}`, D('inoke'), w.inoke && w.inoke.rs && w.inoke.eq)}
+                    <div style="display:grid;gap:8px;">${repBtns('rs')}${repBtns('eq')}</div>
+                </div>
+                <div class="rl-sec">${rlStepHead('pres', 5, `${t2('', 'Presidents email')} ${esc(rlName('exec'))}`, D('pres'), w.pres && w.pres.rs && w.pres.eq)}
+                    <div style="display:grid;gap:8px;">${presCard('rs')}${presCard('eq')}</div>
+                </div>
+                <div class="rl-sec">${rlStepHead('bish', 6, t2('', 'Bishopric direction, back down the chain'), null, false, t2('', 'No set time — at ward council (every other week) or through ') + esc(rlFirst('exec')))}
+                    <div class="aux-card">
+                        <div class="ah">＋ ${t2('', 'Add the bishopric’s direction')}</div>
+                        <div class="as">${t2('', 'Answers the report for the week of')} ${wkRange(respondsTo)}${prevW.bishNone ? ' · ' + t2('', 'marked “no new direction”') : ''}</div>
+                        <textarea id="rlDirText" class="ss-input" rows="2" style="margin-top:8px;" placeholder="${t2('', 'What did the bishopric ask us to do?')}"></textarea>
+                        <div class="rl-grid3">
+                            <select id="rlDirSide" class="ss-input" aria-label="Which side"><option value="both">${t2('', 'Both sides')}</option><option value="rs">🌸 ${RL_LANES.rs.label}</option><option value="eq">⚡ ${RL_LANES.eq.label}</option></select>
+                            <select id="rlDirAux" class="ss-input" aria-label="Which auxiliary"><option value="">${t2('', 'Any auxiliary')}</option>${RL_ORGS.map(o => `<option value="${o}">${auxEmoji(o)} ${o}</option>`).join('')}</select>
+                            <select id="rlDirVia" class="ss-input" aria-label="How it came"><option value="council">${t2('', 'At ward council')}</option><option value="exec">${t2('', 'Through')} ${esc(rlFirst('exec'))}</option></select>
+                        </div>
+                        <div class="flex gap-2 flex-wrap" style="margin-top:8px;"><button class="wk-btn gold" onclick="rlDirAdd()">📣 ${t2('', 'Add and send to')} ${esc(rlFirst('inoke'))}</button>
+                        ${prevW.bishNone ? `<button class="ab-mini" onclick="rlPut('weeks/${respondsTo}/bishNone', null);rlRedraw()">↩️ ${t2('', 'Undo “no new direction”')}</button>` : `<button class="wk-btn" onclick="rlPut('weeks/${respondsTo}/bishNone', {at: Date.now()});rlRedraw()">🙂 ${t2('', 'No new direction this week')}</button>`}</div>
+                    </div>
+                    ${open.length ? `<h4 style="margin-top:12px;">📣 ${t2('', 'On its way down')} · ${open.length}</h4>${open.map(d => rlDirCardHTML(d, ['inoke', 'loa', 'sec', 'wm'], true)).join('')}` : ''}
+                    ${closed.length ? `<details style="margin-top:10px;"><summary class="rl-rs" style="cursor:pointer;">✓ ${t2('', 'Reached the auxiliaries')} · ${closed.length}</summary>${closed.map(d => rlDirCardHTML(d, [], true)).join('')}</details>` : ''}
+                </div>
+                <div style="margin-top:6px;"><button class="wk-btn" onclick="rlOpen('set')">⚙️ ${t2('', 'Relay settings — names, phones, times, codes')}</button></div>`;
+        }
+        window.rlSetTFH = v => { rlTFH = v; };
+        window.rlUnmark = (step, lane) => { rlPut(`weeks/${rlKey()}/${step}${lane ? '/' + lane : ''}`, null); rlRedraw(); };
+        window.rlLoaSend = again => {
+            const key = rlKey(), w = rlWeek(key), sat = (document.getElementById('rlSat')?.value || '').trim();
+            if (!again) { if (sat !== (w.satNote || '')) rlPut(`weeks/${key}/satNote`, sat || null); rlPut(`weeks/${key}/loa`, { at: Date.now() }); }
+            const rs = rlLaneStat('rs', key), eq = rlLaneStat('eq', key);
+            const text = `🐑 The One — tracker is up to date ✅\nWeek of ${wkRange(key)}\n\n🌸 RS side: ${rs.done.length}/${rs.pairs.length} check-ins${rs.complete ? ' · lane closed' : ' · lane still open'}\n⚡ EQ side: ${eq.done.length}/${eq.pairs.length} check-ins${eq.complete ? ' · lane closed' : ' · lane still open'}${sat ? `\n\nSaturday events: ${sat}` : ''}\n\nBoth reports are ready for you to send by ${rlDueLabel('inoke', key)}: ${rlLink()}\n— ${rlName('loa')}`;
+            rlWA('inoke', text); rlRedraw();
+        };
+        window.rlInokeSend = lane => { const key = rlKey(); rlPut(`weeks/${key}/inoke/${lane}`, { at: Date.now() }); rlWA(RL_LANES[lane].pres, rlReportText(lane, key)); rlRedraw(); };
+        window.rlInokeCopy = lane => { const key = rlKey(); rlCopy(rlReportText(lane, key), t2('', 'Copied — paste it to ') + rlFirst(RL_LANES[lane].pres)).then(() => { rlPut(`weeks/${key}/inoke/${lane}`, { at: Date.now() }); rlRedraw(); }); };
+        function rlPresBody(lane, key) {
+            const w = rlWeek(key), note = (document.getElementById('rlPN_' + lane)?.value ?? ((w.presNote || {})[lane] || '')).trim();
+            let b = rlReportText(lane, key, true);
+            if (note) b += `\nPresident’s notes:\n${note}\n`;
+            if (lane === 'eq' && rlTFH.trim()) b += `\n🌳 TEMPLE & FAMILY HISTORY\n${rlTFH.trim()}\n`;
+            return b + `\n— ${rlName(RL_LANES[lane].pres)}`;
+        }
+        window.rlPresEmail = lane => {
+            const key = rlKey(), L = RL_LANES[lane], subj = `R24 missionary report — ${L.label} — week of ${wkRange(key)}`;
+            const body = rlPresBody(lane, key);
+            rlPut(`weeks/${key}/pres/${lane}`, { at: Date.now() });
+            window.location.href = 'mailto:' + encodeURIComponent(rlCfg().execEmail || '') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+            setTimeout(rlRedraw, 300);
+        };
+        window.rlPresCopy = lane => { const key = rlKey(); rlCopy(rlPresBody(lane, key), t2('', 'Copied — paste it into your email to ') + rlFirst('exec')).then(() => { rlPut(`weeks/${key}/pres/${lane}`, { at: Date.now() }); rlRedraw(); }); };
+
+        // ── bishopric direction cards ──
+        function rlDirCardHTML(d, canTap, lead) {
+            const c = d.chain || {};
+            const target = d.aux ? `${auxEmoji(d.aux)} ${esc(d.aux)}` : d.side === 'both' ? t2('', 'Both sides') : `${RL_LANES[d.side].e} ${RL_LANES[d.side].label}`;
+            const nextK = (RL_CHAIN.find(([k]) => !c[k]) || [])[0];
+            const chips = RL_CHAIN.map(([k, lab]) => {
+                const nm = k === 'inoke' || k === 'loa' ? rlFirst(k) : lab;
+                const can = canTap.includes(k) && k === nextK;
+                return c[k] ? `<span class="rl-chip done" title="${rlAt(c[k].at)}">✓ ${esc(nm)}</span>`
+                    : can ? `<button class="rl-chip go" onclick="rlPass('${d.id}','${k}')">${k === 'wm' ? '✅ ' + t2('', 'Shared with the auxiliary') : '➜ ' + esc(nm) + ' ' + t2('', 'passed it on')}</button>`
+                    : `<span class="rl-chip">${esc(nm)}</span>`;
+            }).join('<span class="rl-arr">›</span>');
+            return `<div class="aux-card rl-dir">
+                <div class="flex items-start justify-between gap-2"><div class="rl-dt">${esc(d.text)}</div>${lead ? `<button class="ab-mini" onclick="rlDirDel('${d.id}')" aria-label="Delete">✕</button>` : ''}</div>
+                <div class="rl-rs">${target} · ${d.via === 'exec' ? t2('', 'through ') + esc(rlFirst('exec')) : t2('', 'at ward council')} · ${d.at ? new Date(d.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}</div>
+                <div class="rl-chain">${chips}</div>
+            </div>`;
+        }
+        window.rlDirAdd = () => {
+            const text = (document.getElementById('rlDirText')?.value || '').trim();
+            if (!text) { showSaveMessage(t2('', 'Type what the bishopric asked first')); document.getElementById('rlDirText')?.focus(); return; }
+            const side = document.getElementById('rlDirSide').value, aux = document.getElementById('rlDirAux').value, via = document.getElementById('rlDirVia').value;
+            const id = 'd' + Date.now(), d = { text, side: aux ? (RL_LANES.rs.orgs.includes(aux) ? 'rs' : 'eq') : side, aux, via, at: Date.now(), respondsTo: rlPrevKey(wkKeyFor(0)), chain: {} };
+            rlPut('directions/' + id, d);
+            rlWA('inoke', `📣 Bishopric direction (${via === 'exec' ? 'through ' + rlName('exec') : 'from ward council'})\n\n${text}\n\nFor: ${aux || (d.side === 'both' ? 'both sides' : RL_LANES[d.side].label)}\n\nPlease pass it to ${rlName('loa')}, and tap “passed it on” in The One: ${rlLink()}`);
+            rlRedraw();
+        };
+        window.rlDirDel = id => { if (!confirm(t2('', 'Delete this direction?'))) return; rlPut('directions/' + id, null); rlRedraw(); };
+        window.rlPass = (id, k) => {
+            const d = rlDirs().find(x => x.id === id); if (!d) return;
+            rlPut(`directions/${id}/chain/${k}`, { at: Date.now() });
+            const msg = `📣 Bishopric direction\n\n${d.text}\n\nFor: ${d.aux || (d.side === 'both' ? 'both sides' : RL_LANES[d.side].label)}\n\n`;
+            if (k === 'inoke') rlWA('loa', msg + `Please pass it to the secretaries, and tap “passed it on” in The One: ${rlLink()}\n— ${rlName('inoke')}`);
+            else if (k === 'loa') { const lanes = d.side === 'both' ? ['rs', 'eq'] : [d.side]; lanes.forEach((l, i) => setTimeout(() => rlWA(RL_LANES[l].sec, msg + `Please pass it to your ward missionaries: ${rlLink()}\n— ${rlName('loa')}`), i * 700)); }
+            else if (k === 'sec') showSaveMessage('✓ ' + t2('', 'Your ward missionaries will see it under My check-ins'));
+            else showSaveMessage('✅ ' + t2('', 'Thank you — it reached the auxiliary'));
+            rlRedraw();
+        };
+
+        // ── settings (leaders) ──
+        function rlSetHTML() {
+            const c = rlCfg(), N = c.names, P = c.phones;
+            const nameRow = (k, lab, phone) => `<div class="rl-set"><label class="hud-lbl" for="rlS_${k}">${lab}</label><input id="rlS_${k}" class="ss-input" value="${esc(N[k] || '')}">${phone ? `<input id="rlP_${k}" class="ss-input" inputmode="tel" placeholder="${t2('', 'WhatsApp number')}" value="${esc(P[k] || '')}" aria-label="${lab} phone">` : '<span></span>'}</div>`;
+            const dueRow = (k) => { const d = c.due[k]; return `<div class="rl-set"><label class="hud-lbl">${RL_STEP_NAMES[k]}</label><select id="rlD_${k}" class="ss-input" aria-label="${RL_STEP_NAMES[k]} day">${[4, 5, 6].map(n => `<option value="${n}" ${+d.d === n ? 'selected' : ''}>${['Thursday', 'Friday', 'Saturday'][n - 4]}</option>`).join('')}</select><input id="rlT_${k}" type="time" class="ss-input" value="${esc(d.t)}" aria-label="${RL_STEP_NAMES[k]} time"></div>`; };
+            return `<div class="rl-sec"><h4>👥 ${t2('', 'Who does each step')}</h4>
+                ${nameRow('jamie', 'RS lane secretary', true)}${nameRow('alfred', 'EQ lane secretary', true)}${nameRow('loa', 'Ward mission leader assistant', true)}${nameRow('inoke', 'Ward mission leader', true)}${nameRow('rsPres', 'Relief Society president', true)}${nameRow('eqPres', 'Elders Quorum president', true)}${nameRow('exec', 'Executive secretary', false)}
+                <div class="rl-set"><label class="hud-lbl" for="rlS_email">${t2('', 'Executive secretary’s email')}</label><input id="rlS_email" class="ss-input" type="email" value="${esc(c.execEmail || '')}" placeholder="name@example.com"><span></span></div>
+                <div class="rl-set"><label class="hud-lbl" for="rlS_bishopric">${t2('', 'Bishopric')}</label><input id="rlS_bishopric" class="ss-input" value="${esc(N.bishopric || '')}"><span></span></div>
+                <div class="rl-rs">${t2('', 'Ward missionaries and their auxiliaries come from Leadership → Ward Missionaries.')}</div></div>
+                <div class="rl-sec"><h4>⏰ ${t2('', 'Deadlines')}</h4>${['wm', 'sec', 'loa', 'inoke', 'pres'].map(dueRow).join('')}
+                <div class="rl-rs">${t2('', 'The bishopric’s response has no deadline.')}</div></div>
+                <div class="rl-sec"><h4>🔑 ${t2('', 'Secretary code')}</h4><div class="rl-set"><label class="hud-lbl" for="rlS_code">${t2('', 'Opens Secretary lanes only')}</label><input id="rlS_code" class="ss-input" value="${esc(c.secCode || '')}"><span></span></div></div>`;
+        }
+        window.rlSaveSettings = () => {
+            const v = id => (document.getElementById(id)?.value || '').trim();
+            const names = {}, phones = {}, due = {};
+            ['jamie', 'alfred', 'loa', 'inoke', 'rsPres', 'eqPres', 'exec', 'bishopric'].forEach(k => { names[k] = v('rlS_' + k) || RL_DEF.names[k]; });
+            ['jamie', 'alfred', 'loa', 'inoke', 'rsPres', 'eqPres'].forEach(k => { const p = v('rlP_' + k); if (p) phones[k] = p; });
+            ['wm', 'sec', 'loa', 'inoke', 'pres'].forEach(k => { due[k] = { d: +v('rlD_' + k) || RL_DEF.due[k].d, t: v('rlT_' + k) || RL_DEF.due[k].t }; });
+            const code = v('rlS_code') || RL_DEF.secCode;
+            if (code.toLowerCase() === LEADER_CODE) { showSaveMessage(t2('', 'Pick a secretary code that’s different from the leadership code')); return; }
+            rlPut('settings', { names, phones, due, execEmail: v('rlS_email'), secCode: code });
+            showSaveMessage('💾 ' + t2('', 'Relay settings saved'));
+            state.rlView = 'lead'; rlRedraw();
+        };
+        window.rlPut = rlPut; window.rlRedraw = rlRedraw;
 
         // Deep-link routing: a shared link like …/#promise opens that tab.
         const HASH_VIEWS = { leadership:'leadership', huddle:'leadership', tracker:'tracker', friends:'tracker', thisweek:'thisweek', actionboard:'actionboard', board:'actionboard', charts:'charts', kpi:'charts', dashboard:'charts', events:'events', calendar:'events', challenges:'challenges', invite:'invite', promise:'promise', '21day':'promise', bom:'bomchallenge', bomchallenge:'bomchallenge', covenant:'covenant', covenantpath:'covenant', checkin:'checkin', readingcheckin:'checkin' };
