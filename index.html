@@ -6600,7 +6600,7 @@
                     <span style="font-size:18px;">🛡️</span>
                     <span style="display:flex;flex-direction:column;line-height:1.25;">
                         <span style="font-weight:900;font-size:15px;color:#f6dfa6;">${t2('Kau Taki · R24 Missionary Huddle','Leadership · R24 Missionary Huddle')}</span>
-                        <span style="font-weight:700;font-size:11px;color:#c9c3b3;">${wmlUnlocked() ? t2('Kuo ava · Taki Misiona','Unlocked · ward mission leader') : leaderUnlocked() ? t2('Kuo ava · Sekelitali','Unlocked · secretary') : t2('ʻOku fiemaʻu ʻa e fika','Code required')}</span>
+                        <span style="font-weight:700;font-size:11px;color:#c9c3b3;">${wmlUnlocked() ? t2('Kuo ava · Taki Misiona','Unlocked · ward mission leader') : leaderUnlocked() ? t2('Kuo ava · Sekelitali','Unlocked · secretary — tap 🔑 in Leadership for the ward mission leader code') : t2('ʻOku fiemaʻu ʻa e fika','Code required')}</span>
                     </span>
                 </span>
                 <span style="font-weight:900;font-size:18px;color:#f6dfa6;">${leaderUnlocked() ? '→' : '🔒'}</span>
@@ -7105,6 +7105,7 @@
                     <div><div class="ss-eyebrow">${t2('Kau Taki','Leadership')}</div><h2 class="ss-h2">${lv === 'missionaries' ? t2('Kau Faifekau ʻo e Uōtí','Ward Missionaries') : 'R24 Missionary Huddle'}</h2></div>
                     <div class="flex gap-2 flex-wrap">
                         <button class="ss-btn ghost" onclick="setViewMode('tracker')">← ${t2('Foki','Back')}</button>
+                        ${wmlUnlocked() ? '' : `<button class="ss-btn ghost" onclick="ccEnterWml()" title="${t2('','Loa, Inoke and the presidents: enter the ward mission leader code')}">🔑 ${t2('','Ward mission leader code')}</button>`}
                         <button class="ss-btn ghost" onclick="lockLeadership()" title="${t2('Loka ʻi he meʻangāue ni','Lock on this device')}">🔒</button>
                     </div>
                 </div>`;
@@ -8429,7 +8430,11 @@
         const CC_ROLES = [['inoke', 'Ward mission leader'], ['loa', 'Ward mission leader assistant'], ['rsPres', 'Relief Society president'], ['eqPres', 'Elders Quorum president'], ['jamie', 'RS lane secretary'], ['alfred', 'EQ lane secretary']];
         const ccGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return (window.__cc || {})[k] || ''; } };
         const ccSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { window.__cc = { ...(window.__cc || {}), [k]: v }; } };
-        window.ccSetRole = v => { ccSet('f5_rlRole', v); render(); };
+        window.ccSetRole = v => {
+            if (v === '__wml') { if (askWmlCode()) showSaveMessage('🔓 ' + t2('', 'Ward mission leader code accepted — now pick who you are')); render(); return; }
+            ccSet('f5_rlRole', v); render();
+        };
+        window.ccEnterWml = () => { if (askWmlCode()) { showSaveMessage('🔓 ' + t2('', 'Ward mission leader code accepted')); render(); } };
         window.ccFilter = f => { state.ccFilter = f; render(); };
         window.ccOpen = id => { state.ccOpenId = state.ccOpenId === id ? null : id; render(); };
         window.ccToggle = (k, open) => { state.ccPanels = { ...(state.ccPanels || {}), [k]: open }; };
@@ -8455,7 +8460,7 @@
         }
         function ccRolePicker(role) {
             const opts = (wmlUnlocked() ? CC_ROLES : CC_ROLES.filter(([k]) => k === 'jamie' || k === 'alfred'));
-            return `<select class="cc-rolepick" aria-label="${t2('', 'Who are you?')}" onchange="ccSetRole(this.value)"><option value="">${t2('', 'Who are you?')}</option>${opts.map(([k, lab]) => `<option value="${k}" ${k === role ? 'selected' : ''}>${esc(rlName(k))} · ${lab}</option>`).join('')}</select>`;
+            return `<select class="cc-rolepick" aria-label="${t2('', 'Who are you?')}" onchange="ccSetRole(this.value)"><option value="">${t2('', 'Who are you?')}</option>${opts.map(([k, lab]) => `<option value="${k}" ${k === role ? 'selected' : ''}>${esc(rlName(k))} · ${lab}</option>`).join('')}${wmlUnlocked() ? '' : `<option value="__wml">🔑 ${t2('', 'Loa, Inoke or a president? Enter your code…')}</option>`}</select>`;
         }
         function ccTurn() {
             const key = rlKey(), w = rlWeek(key), role = ccRole(), now = new Date();
@@ -8475,7 +8480,7 @@
                 if (!left.length) return T(`${t2('', 'Your turn')} · ${esc(m.name)}`, '✓ ' + t2('', 'All your check-ins are in'), t2('', 'Thank you! Your secretary will take it from here.'), btn(t2('', 'Review'), "rlOpen('me')"), true);
                 return T(`${t2('', 'Your turn')} · ${esc(m.name)}`, `${t2('', 'Check in with')} ${left.join(' and ')}`, `${t2('', 'Due')} ${due('wm')}${late('wm') ? ' · ⚠️ ' + t2('', 'late') : ''}`, btn('🙋 ' + t2('', 'My check-ins'), "rlOpen('me')", true));
             }
-            if (!role) return T(t2('', 'Your turn'), t2('', 'Pick who you are to see your next step'), t2('', 'The tracker remembers it on this phone.'), '', false);
+            if (!role) return T(t2('', 'Your turn'), t2('', 'Pick who you are to see your next step'), t2('', 'The tracker remembers it on this phone.'), wmlUnlocked() ? '' : btn('🔑 ' + t2('', 'Enter the ward mission leader code'), 'ccEnterWml()'), false);
             const nm = rlName(role);
             if (role === 'jamie' || role === 'alfred') {
                 const lane = role === 'jamie' ? 'rs' : 'eq', s = rlLaneStat(lane, key);
