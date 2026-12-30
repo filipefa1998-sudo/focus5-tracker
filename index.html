@@ -821,6 +821,92 @@
         .rl-arr{ color:var(--ss-muted); font-size:12px; }
         .rl-set{ display:grid; grid-template-columns:1.1fr 1.4fr 1fr; gap:6px; align-items:center; }
         @media (max-width:560px){ .rl-set{ grid-template-columns:1fr; } }
+        /* v8 · command center + compact header */
+        :root{ --cc-date:#7FD1C7; --cc-track:rgba(255,255,255,.14); }
+        html[data-theme="light"]{ --cc-date:#6E86C6; --cc-track:#EFE6D2; }
+        .cc-head{ display:flex; align-items:center; justify-content:space-between; gap:10px 20px; flex-wrap:wrap; margin-bottom:10px; }
+        .cc-head .one-head{ text-align:left; align-items:flex-start; padding:20px 0 4px 6px; min-height:0; }
+        .cc-head .one-head .t{ font-size:34px; margin-top:0; }
+        .cc-head .one-head .s{ margin-top:6px; font-size:11.5px; }
+        .cc-head .one-head .q{ margin-top:2px; font-size:15px; }
+        .cc-head .one-head::before{ left:-30px; top:-14px; width:112px; height:123px; transform:none; }
+        .cc-tools{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:flex-end; }
+        @media(max-width:760px){
+            .cc-head{ justify-content:center; }
+            .cc-head .one-head{ align-items:center; text-align:center; padding:44px 0 4px; }
+            .cc-head .one-head::before{ left:50%; top:0; transform:translateX(-50%); width:150px; height:165px; }
+            .cc-tools{ justify-content:center; }
+        }
+        .cc-tabrow{ display:flex; align-items:center; justify-content:space-between; gap:6px 12px; flex-wrap:wrap; }
+        .cc-tabrow .tabbar{ flex:1 1 auto; min-width:0; }
+        .cc-goal{ display:flex; align-items:center; gap:10px; background:none; border:0; cursor:pointer; padding:6px 10px; font-family:'Inter',sans-serif; font-size:12px; line-height:1.35; color:var(--ss-muted); text-align:left; }
+        .cc-goal b{ color:var(--ss-ink); font-size:12.5px; }
+        .cc-ring{ width:40px; height:40px; border-radius:99px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--cc-track); }
+        .cc-ring span{ width:30px; height:30px; border-radius:99px; background:var(--ss-surface); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; color:var(--ss-ink); }
+        .cc-grid{ display:grid; grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:16px; align-items:start; }
+        @media(max-width:1000px){ .cc-grid{ grid-template-columns:minmax(0,1fr); } }
+        .cc-main, .cc-side{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+        .cc-card{ background:var(--ss-surface); border:1px solid var(--ss-line-2); border-radius:16px; padding:14px 16px; }
+        .cc-k{ font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ss-gold-deep); }
+        .cc-h{ font-size:16px; font-weight:800; color:var(--ss-ink); margin-top:2px; }
+        .cc-foot{ font-size:12px; color:var(--ss-muted); margin-top:8px; }
+        .cc-link{ background:none; border:0; padding:0; cursor:pointer; font-family:'Inter',sans-serif; font-size:12px; font-weight:800; color:var(--ss-gold-deep); text-decoration:underline; }
+        .cc-pill{ font-family:'Inter',sans-serif; font-size:12px; font-weight:700; padding:6px 11px; border-radius:99px; border:1px solid var(--ss-line-2); background:var(--ss-surface-2); color:var(--ss-ink-soft); cursor:pointer; }
+        .cc-pill.on{ background:var(--ss-ink); color:var(--ss-surface); border-color:var(--ss-ink); }
+        /* your turn */
+        .cc-turn{ background:linear-gradient(90deg,var(--one-lead-a),var(--one-lead-b)); border:1px solid var(--ss-gold); border-radius:16px; padding:16px 18px; color:#fff; }
+        .cc-tk{ font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#f6dfa6; padding-top:4px; }
+        .cc-tt{ font-size:21px; font-weight:800; color:#fff; margin-top:4px; line-height:1.25; }
+        .cc-ts{ font-size:13px; color:#d9def0; margin-top:3px; }
+        .cc-turn .wk-btn.cc-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.4); }
+        .cc-rolepick{ font-family:'Inter',sans-serif; font-size:12px; font-weight:700; border-radius:9px; padding:5px 8px; background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.35); max-width:100%; }
+        .cc-rolepick option{ color:#1B2A5A; background:#fff; }
+        .cc-turn.done{ background:var(--ss-surface); border-color:var(--ss-sage); color:var(--ss-ink); }
+        .cc-turn.done .cc-tk{ color:var(--ss-sage); } .cc-turn.done .cc-tt{ color:var(--ss-ink); } .cc-turn.done .cc-ts{ color:var(--ss-muted); }
+        .cc-turn.done .wk-btn.cc-ghost{ color:var(--ss-ink); border-color:var(--ss-line-2); background:var(--ss-surface-2); }
+        .cc-turn.done .cc-rolepick{ background:var(--ss-surface-2); color:var(--ss-ink); border-color:var(--ss-line-2); }
+        /* needs attention */
+        .cc-list{ margin-top:8px; }
+        .cc-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; align-items:center; padding:10px 0; border-top:1px solid var(--ss-line-2); }
+        .cc-row:first-child{ border-top:0; }
+        .cc-who{ display:flex; flex-wrap:wrap; align-items:center; gap:3px 8px; background:none; border:0; padding:0; cursor:pointer; text-align:left; font-family:'Inter',sans-serif; color:inherit; min-width:0; }
+        .cc-nm{ font-weight:800; font-size:14.5px; color:var(--ss-ink); }
+        .cc-who:hover .cc-nm{ text-decoration:underline; }
+        .cc-tags{ display:inline-flex; gap:4px; flex-wrap:wrap; }
+        .cc-tag{ font-size:11.5px; font-weight:700; color:var(--ss-ink-soft); background:var(--ss-surface-2); border:1px solid var(--ss-line-2); border-radius:99px; padding:1px 8px; }
+        .cc-sub{ flex-basis:100%; font-size:12px; color:var(--ss-muted); }
+        .cc-act{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+        .cc-late{ font-size:11.5px; font-weight:800; color:var(--ss-red); background:var(--ss-red-wash); border-radius:99px; padding:3px 9px; white-space:nowrap; }
+        .cc-warn{ font-size:11.5px; font-weight:800; color:var(--ss-gold-deep); background:var(--ss-gold-wash); border-radius:99px; padding:3px 9px; white-space:nowrap; }
+        .cc-full{ grid-column:1 / -1; }
+        @media(max-width:560px){ .cc-row{ grid-template-columns:minmax(0,1fr); } .cc-act{ justify-content:flex-start; } }
+        /* relay checklist */
+        .cc-steps{ margin-top:6px; display:flex; flex-direction:column; }
+        .cc-step{ display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; background:none; border:0; padding:7px 4px; border-radius:10px; cursor:pointer; font-family:'Inter',sans-serif; color:var(--ss-ink); }
+        .cc-step:hover{ background:var(--ss-surface-2); }
+        .cc-sw{ display:block; font-weight:800; font-size:13.5px; color:var(--ss-ink); }
+        .cc-sx{ font-weight:600; color:var(--ss-ink-soft); font-size:12.5px; }
+        .cc-sd{ display:block; font-size:12px; font-weight:700; color:var(--ss-muted); margin-top:1px; }
+        .cc-sd.ok{ color:var(--ss-sage); } .cc-sd.bad{ color:var(--ss-red); }
+        /* follow-ups + sent log */
+        .cc-fl{ margin-top:4px; }
+        .cc-fr{ display:flex; align-items:center; gap:8px; justify-content:space-between; padding:8px 0; border-top:1px solid var(--ss-line-2); font-size:13px; color:var(--ss-ink); }
+        .cc-fr:first-child{ border-top:0; }
+        .cc-fr.hot > span::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:99px; background:var(--ss-red); margin-right:7px; vertical-align:1px; }
+        .cc-fr .wk-btn{ flex-shrink:0; }
+        .cc-log{ margin-top:4px; }
+        .cc-log div{ display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px dashed var(--ss-line-2); font-size:12.5px; color:var(--ss-ink-soft); }
+        .cc-log div:first-child{ border-top:0; }
+        .cc-log b{ font-size:11.5px; color:var(--ss-muted); white-space:nowrap; }
+        /* tucked panels */
+        .cc-panel{ background:var(--ss-surface); border:1px solid var(--ss-line-2); border-radius:14px; }
+        .cc-panel > summary{ list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; cursor:pointer; font-size:13.5px; font-weight:800; color:var(--ss-ink); }
+        .cc-panel > summary::-webkit-details-marker{ display:none; }
+        .cc-panel > summary::after{ content:'▾'; color:var(--ss-muted); margin-left:6px; }
+        .cc-panel[open] > summary::after{ content:'▴'; }
+        .cc-pm{ font-size:12.5px; font-weight:700; color:var(--ss-muted); margin-left:auto; }
+        .cc-pb{ padding:0 8px 8px; }
+        .cc-pb > div, .cc-pb .wk-hero, .cc-pb .ngatu-panel{ box-shadow:none !important; border:0 !important; padding:8px !important; margin:0 !important; background:transparent !important; }
         /* phones: the tabs become a bar at the bottom, like Option B */
         .tabchip .ts{ display:none; }
         @media(max-width:640px){
@@ -3000,24 +3086,16 @@
                         <div class="absolute inset-0 pn-canvas"></div>
                     </div>
                     <div class="relative z-10 p-3 md:p-6">
-                        <div class="max-w-7xl mx-auto">
+                        <div class="max-w-7xl mx-auto" style="max-width:1200px;">
 
                             <!-- ✅ HEADER — The One -->
+                            <div class="cc-head">
                             <div class="one-head">
                                 <h1 class="t" style="margin:0;">${t2('KO E TOKOTAHA','THE ONE')}</h1>
                                 <div class="s">Riverton 24th Tongan Ward · Luke 15:4</div>
                                 <div class="q">“Go after that which is lost, until he find it.”</div>
                             </div>
-
-                            <!-- Ngatu band (from the app icon) -->
-                            <div class="ngatu-band mb-4 md:mb-5" role="presentation" aria-hidden="true"></div>
-
-                            <!-- Top bar: utilities -->
-                            <div class="ss-sticky flex gap-3 mb-4 flex-wrap items-center justify-between">
-                                <div class="hidden md:block" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--ss-muted);font-size:13px;">
-                                    ${t2('Ko e Tokotaha · Luke 15:4','The One · Luke 15:4')}
-                                </div>
-                                <div class="flex gap-2 flex-wrap items-center">
+                                <div class="cc-tools">
                                     ${syncIndicatorHTML()}
                                     <button onclick="toggleLanguage()" class="iconbtn" title="${currentLang === 'to' ? 'Switch to English' : 'Liliu ki he Lea Faka Tonga'}">🇹🇴 ${currentLang === 'to' ? 'English' : 'Lea Faka Tonga'}</button>
                                     <button onclick="saveNowClick()" class="iconbtn gold" title="${t('Save')}">💾 <span class="hidden sm:inline">${t('Save')}</span></button>
@@ -3040,20 +3118,23 @@
                                 </div>
                             </div>
 
+                            <!-- Ngatu band (from the app icon) -->
+                            <div class="ngatu-band mb-3" role="presentation" aria-hidden="true"></div>
+
                             ${state.saveMessage ? `<div class="mb-4 p-3 md:p-4 rounded-xl font-bold text-sm md:text-base shadow-xl" style="background:var(--ss-sage-wash);color:var(--ss-sage);border:1px solid var(--ss-line);">${state.saveMessage}</div>` : ''}
 
                             <!-- Primary tab bar (numbered) -->
-                            <div class="ngatu-panel mb-5 md:mb-6" style="background:var(--ss-surface);border:1px solid var(--ss-line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:0 4px;">
-                                <div class="tabbar">
+                            <div class="ngatu-panel mb-4" style="background:var(--ss-surface);border:1px solid var(--ss-line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:0 4px;">
+                                <div class="cc-tabrow"><div class="tabbar">
                                     ${tabChip('tracker','1','👥', t('Friends'))}
                                     ${tabChip('thisweek','2','📋', t('This Week'), renderWeekBadge())}
                                     ${tabChip('covenant','3','✨', t('Covenant Path'), covenantBadge())}
                                     ${tabChip('events','4','🎉', t('Calendar'))}
                                     ${tabChip('challenges','5','✉️', t2('Fakaafe','Invite'), bomWeekBadge())}
                                     ${tabChip('charts','6','📊', t('Dashboard'))}
-                                </div>
+                                </div>${state.viewMode !== 'charts' ? goalMiniHTML() : ''}</div>
                             </div>
-                            ${state.viewMode !== 'leadership' ? goalBarHTML() + (['tracker','thisweek'].includes(state.viewMode) ? yourOneHTML() : '') + leaderLink() : ''}
+                            ${state.viewMode !== 'leadership' ? (state.viewMode === 'charts' ? goalBarHTML() : '') + (state.viewMode === 'tracker' ? yourOneHTML() : '') + leaderLink() : ''}
 
                             ${
                                 state.viewMode === 'tracker' ? renderTracker(currentList)
@@ -3084,10 +3165,7 @@
                     ${subSeg([['list','📋 '+t2('Lisi Fetuʻutaki','Follow-ups')], ['board','🗂️ '+t('Action Board')]], v, 'setWeekView')}
                     <button onclick="setViewMode('tracker')" class="ab-mini" style="padding:8px 12px;">👥 ${t2('Kaungāmeʻa & Foki Mai','Friends & Returning')}</button>
                 </div>
-                ${v === 'board' ? orgPlansHTML() : weekPlanSectionHTML(state.weekFilter || 'all')}
-                ${v === 'board' ? '' : needsPlanHTML(state.weekFilter || 'all') + referralInboxHTML() + lessonsPanelHTML()}
-                ${v === 'board' ? renderActionBoard() : renderThisWeek()}
-                ${experiencesPanelHTML()}
+                ${v === 'board' ? orgPlansHTML() + renderActionBoard() + experiencesPanelHTML() : commandCenterHTML(state.weekFilter || 'all')}
             </div>`;
         }
         // Tab 5 — Challenges (21-Day Promise · B.O.M. Hand-Out · Reading Check-in)
@@ -4105,7 +4183,7 @@
             return `<span class="ml-1 ${n.overdue > 0 ? 'bg-red-500' : 'bg-orange-400'} text-white rounded-full px-1.5 text-xs font-black" title="${n.overdue} overdue follow-ups · ${n.due} planned tasks due today or earlier">${n.total}</span>`;
         }
 
-        function renderThisWeek() {
+        function renderThisWeek(onlyId) {
             const today = new Date(); today.setHours(0,0,0,0);
             const in7 = new Date(today); in7.setDate(today.getDate()+7);
             // Filter based on activeTab — default shows all, but user can toggle
@@ -4194,6 +4272,11 @@
             }
 
             // Weekly share summary generator
+            if (onlyId !== undefined) {
+                const p = [...rawInv, ...rawRet].find(x => x.id === onlyId); if (!p) return '';
+                const d = p.nextContactDate ? getDaysUntil(p.nextContactDate) : null;
+                return renderPersonCard(p, p.taskDone ? 'done' : d === null ? 'none' : d < 0 ? 'overdue' : d === 0 ? 'today' : d <= 7 ? 'week' : 'upcoming');
+            }
             function generateWeeklySummary() {
                 const lines = ['📋 This Week\'s Focus — Riverton 24th Tongan Ward\n'];
                 if (overdue.length) {
@@ -6478,30 +6561,46 @@
 
         // ══════════ Leadership · R24 Missionary Huddle ══════════
         // Unlocked per device with the code R24. Huddles sync through Firebase like the rest of the tracker.
-        const LEADER_CODE = 'r24';
+        const LEADER_CODE = 'r24';        // secretaries: huddle, ward missionary assignments, follow-up reports, secretary lanes
+        const WML_CODE = 'r24@27';        // Loa, Inoke and both presidents: everything, including every relay report and settings
+        function wmlUnlocked(){ try { return localStorage.getItem('f5_wml') === '1'; } catch(e){ return !!window.__wml; } }
+        function codeUnlock(code){
+            const c = String(code || '').trim().toLowerCase();
+            if (c === WML_CODE) { try { localStorage.setItem('f5_leader','1'); localStorage.setItem('f5_wml','1'); } catch(e){ window.__leader = true; window.__wml = true; } return 'wml'; }
+            if (c === LEADER_CODE) { try { localStorage.setItem('f5_leader','1'); } catch(e){ window.__leader = true; } return 'sec'; }
+            return '';
+        }
+        function askWmlCode(){
+            if (wmlUnlocked()) return true;
+            const code = prompt(t2('Fakahū ʻa e fika ʻa e Taki Misiona ʻo e Uōtí:','Enter the ward mission leader code:'));
+            if (code === null) return false;
+            const r = codeUnlock(code);
+            if (r === 'wml') { render(); return true; }
+            showSaveMessage(r === 'sec' ? t2('','🔒 That code is for the secretaries. This needs the ward mission leader code.') : t2('🔒 Fika hala','🔒 Wrong code'));
+            return false;
+        }
         const HUD_AUX = ['Bishopric','Elders Quorum','Relief Society','Young Men','Young Women','Primary','Sunday School','Young Single Adults','Ward Mission Leader','Ward Missionaries','Full-Time Missionaries','Other'];
         const HTML2PDF_URL = 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js';
-        function leaderUnlocked(){ try { return localStorage.getItem('f5_leader') === '1'; } catch(e){ return !!window.__leader; } }
+        function leaderUnlocked(){ if (wmlUnlocked()) return true; try { return localStorage.getItem('f5_leader') === '1'; } catch(e){ return !!window.__leader; } }
         window.openLeadership = () => {
             if (!leaderUnlocked()) {
                 const code = prompt(t2('Fakahū ʻa e fika ki he Kau Takí:','Enter the leadership code:'));
                 if (code === null) return;
-                if (code.trim().toLowerCase() !== LEADER_CODE) { showSaveMessage(t2('🔒 Fika hala','🔒 Wrong code')); return; }
-                try { localStorage.setItem('f5_leader','1'); } catch(e){ window.__leader = true; }
+                if (!codeUnlock(code)) { showSaveMessage(t2('🔒 Fika hala','🔒 Wrong code')); return; }
             }
             setViewMode('leadership');
         };
-        window.lockLeadership = () => { try { localStorage.removeItem('f5_leader'); } catch(e){} window.__leader = false; state.hudEdit = null; setViewMode('tracker'); showSaveMessage(t2('🔒 Kuo loka','🔒 Leadership locked on this device')); };
+        window.lockLeadership = () => { try { localStorage.removeItem('f5_leader'); localStorage.removeItem('f5_wml'); } catch(e){} window.__leader = false; window.__wml = false; state.hudEdit = null; setViewMode('tracker'); showSaveMessage(t2('🔒 Kuo loka','🔒 Leadership locked on this device')); };
 
         function leaderLink(){
             return `<button type="button" onclick="openLeadership()" class="no-print"
-                style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 18px;border-radius:14px;cursor:pointer;
+                style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:8px 14px;border-radius:12px;cursor:pointer;
                 background:linear-gradient(90deg,var(--one-lead-a),var(--one-lead-b));border:1px solid var(--ss-gold);box-shadow:0 10px 26px rgba(0,0,0,.16);text-align:left;">
                 <span style="display:flex;align-items:center;gap:12px;">
-                    <span style="font-size:24px;">🛡️</span>
+                    <span style="font-size:18px;">🛡️</span>
                     <span style="display:flex;flex-direction:column;line-height:1.25;">
                         <span style="font-weight:900;font-size:15px;color:#f6dfa6;">${t2('Kau Taki · R24 Missionary Huddle','Leadership · R24 Missionary Huddle')}</span>
-                        <span style="font-weight:700;font-size:11px;color:#c9c3b3;">${leaderUnlocked() ? t2('Kuo ava','Unlocked on this device') : t2('ʻOku fiemaʻu ʻa e fika','Code required')}</span>
+                        <span style="font-weight:700;font-size:11px;color:#c9c3b3;">${wmlUnlocked() ? t2('Kuo ava · Taki Misiona','Unlocked · ward mission leader') : leaderUnlocked() ? t2('Kuo ava · Sekelitali','Unlocked · secretary') : t2('ʻOku fiemaʻu ʻa e fika','Code required')}</span>
                     </span>
                 </span>
                 <span style="font-weight:900;font-size:18px;color:#f6dfa6;">${leaderUnlocked() ? '→' : '🔒'}</span>
@@ -7249,13 +7348,12 @@
             if (leaderUnlocked()) return true;
             const code = prompt(t2('Fakahū ʻa e fika ki he Kau Takí:','Enter the leadership code:'));
             if (code === null) return false;
-            if (code.trim().toLowerCase() !== LEADER_CODE) { showSaveMessage(t2('🔒 Fika hala','🔒 Wrong code')); return false; }
-            try { localStorage.setItem('f5_leader','1'); } catch(e){ window.__leader = true; }
+            if (!codeUnlock(code)) { showSaveMessage(t2('🔒 Fika hala','🔒 Wrong code')); return false; }
             return true;
         }
         window.setYearGoal = (year) => {
             year = year || new Date().getFullYear();
-            if (!askLeaderCode()) return;
+            if (!askWmlCode()) return;
             const cur = ((state.goals || {})[year] || {}).target || '';
             const v = prompt(t2(`Ko e papitaiso ʻe fiha ko e taumuʻa ʻo e ${year}?`, `How many baptisms is our ${year} goal?`), cur);
             if (v === null) return;
@@ -7847,7 +7945,7 @@
             t += `\nReply here, or add it on the tracker: ${url}`;
             return t;
         }
-        window.openAuxReports = () => { state.auxOpen = state.auxOpen || ''; wkModalShell(auxReportsModalHTML()); };
+        window.openAuxReports = () => { if (!askLeaderCode()) return; state.auxOpen = state.auxOpen || ''; wkModalShell(auxReportsModalHTML()); };
         const refreshAux = () => { if (document.getElementById('wkModal')) { const b = document.querySelector('#wkModal .wk-mb'), y = b ? b.scrollTop : 0; wkModalShell(auxReportsModalHTML()); const b2 = document.querySelector('#wkModal .wk-mb'); if (b2) b2.scrollTop = y; } };
         function auxReportsModalHTML() {
             const reps = auxReportData().filter(r => r.people.length);
@@ -8017,20 +8115,10 @@
         window.rlOpenStep = k => rlOpen(k === 'wm' ? 'me' : k === 'sec' ? 'sec' : 'lead', k);
 
         // ── access ──
-        function rlSecOk() {
-            if (leaderUnlocked()) return true;
-            try { if (localStorage.getItem('f5_sec') === '1') return true; } catch (e) { if (window.__sec) return true; }
-            const code = prompt(t2('', 'Enter the secretary code:'));
-            if (code === null) return false;
-            const c = code.trim().toLowerCase();
-            if (c === LEADER_CODE) { try { localStorage.setItem('f5_leader', '1'); } catch (e) { window.__leader = true; } return true; }
-            if (c !== String(rlCfg().secCode || RL_DEF.secCode).trim().toLowerCase()) { showSaveMessage(t2('🔒 Fika hala', '🔒 Wrong code')); return false; }
-            try { localStorage.setItem('f5_sec', '1'); } catch (e) { window.__sec = true; }
-            return true;
-        }
+        const rlSecOk = () => askLeaderCode();   // secretaries use the huddle code (r24); r24@27 opens it too
         window.rlOpen = (view, focus) => {
             if (view === 'sec' && !rlSecOk()) return;
-            if ((view === 'lead' || view === 'set') && !askLeaderCode()) return;
+            if ((view === 'lead' || view === 'set') && !askWmlCode()) return;
             state.rlView = view; state.rlFocus = focus || '';
             wkModalShell(rlModalHTML());
             if (focus) setTimeout(() => document.getElementById('rl-' + focus)?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
@@ -8244,7 +8332,7 @@
                     ${open.length ? `<h4 style="margin-top:12px;">📣 ${t2('', 'On its way down')} · ${open.length}</h4>${open.map(d => rlDirCardHTML(d, ['inoke', 'loa', 'sec', 'wm'], true)).join('')}` : ''}
                     ${closed.length ? `<details style="margin-top:10px;"><summary class="rl-rs" style="cursor:pointer;">✓ ${t2('', 'Reached the auxiliaries')} · ${closed.length}</summary>${closed.map(d => rlDirCardHTML(d, [], true)).join('')}</details>` : ''}
                 </div>
-                <div style="margin-top:6px;"><button class="wk-btn" onclick="rlOpen('set')">⚙️ ${t2('', 'Relay settings — names, phones, times, codes')}</button></div>`;
+                <div style="margin-top:6px;"><button class="wk-btn" onclick="rlOpen('set')">⚙️ ${t2('', 'Relay settings — names, phones, times')}</button></div>`;
         }
         window.rlSetTFH = v => { rlTFH = v; };
         window.rlUnmark = (step, lane) => { rlPut(`weeks/${rlKey()}/${step}${lane ? '/' + lane : ''}`, null); rlRedraw(); };
@@ -8323,8 +8411,7 @@
                 <div class="rl-set"><label class="hud-lbl" for="rlS_bishopric">${t2('', 'Bishopric')}</label><input id="rlS_bishopric" class="ss-input" value="${esc(N.bishopric || '')}"><span></span></div>
                 <div class="rl-rs">${t2('', 'Ward missionaries and their auxiliaries come from Leadership → Ward Missionaries.')}</div></div>
                 <div class="rl-sec"><h4>⏰ ${t2('', 'Deadlines')}</h4>${['wm', 'sec', 'loa', 'inoke', 'pres'].map(dueRow).join('')}
-                <div class="rl-rs">${t2('', 'The bishopric’s response has no deadline.')}</div></div>
-                <div class="rl-sec"><h4>🔑 ${t2('', 'Secretary code')}</h4><div class="rl-set"><label class="hud-lbl" for="rlS_code">${t2('', 'Opens Secretary lanes only')}</label><input id="rlS_code" class="ss-input" value="${esc(c.secCode || '')}"><span></span></div></div>`;
+                <div class="rl-rs">${t2('', 'The bishopric’s response has no deadline.')}</div></div>`;
         }
         window.rlSaveSettings = () => {
             const v = id => (document.getElementById(id)?.value || '').trim();
@@ -8332,14 +8419,245 @@
             ['jamie', 'alfred', 'loa', 'inoke', 'rsPres', 'eqPres', 'exec', 'bishopric'].forEach(k => { names[k] = v('rlS_' + k) || RL_DEF.names[k]; });
             ['jamie', 'alfred', 'loa', 'inoke', 'rsPres', 'eqPres'].forEach(k => { const p = v('rlP_' + k); if (p) phones[k] = p; });
             ['wm', 'sec', 'loa', 'inoke', 'pres'].forEach(k => { due[k] = { d: +v('rlD_' + k) || RL_DEF.due[k].d, t: v('rlT_' + k) || RL_DEF.due[k].t }; });
-            const code = v('rlS_code') || RL_DEF.secCode;
-            if (code.toLowerCase() === LEADER_CODE) { showSaveMessage(t2('', 'Pick a secretary code that’s different from the leadership code')); return; }
-            rlPut('settings', { names, phones, due, execEmail: v('rlS_email'), secCode: code });
+            rlPut('settings', { names, phones, due, execEmail: v('rlS_email') });
             showSaveMessage('💾 ' + t2('', 'Relay settings saved'));
             state.rlView = 'lead'; rlRedraw();
         };
         window.rlPut = rlPut; window.rlRedraw = rlRedraw;
 
+        // ═══════════ v8 · This Week command center: Your turn, one Needs-attention list, relay checklist, follow-ups, sent log ═══════════
+        const CC_ROLES = [['inoke', 'Ward mission leader'], ['loa', 'Ward mission leader assistant'], ['rsPres', 'Relief Society president'], ['eqPres', 'Elders Quorum president'], ['jamie', 'RS lane secretary'], ['alfred', 'EQ lane secretary']];
+        const ccGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return (window.__cc || {})[k] || ''; } };
+        const ccSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { window.__cc = { ...(window.__cc || {}), [k]: v }; } };
+        window.ccSetRole = v => { ccSet('f5_rlRole', v); render(); };
+        window.ccFilter = f => { state.ccFilter = f; render(); };
+        window.ccOpen = id => { state.ccOpenId = state.ccOpenId === id ? null : id; render(); };
+        window.ccToggle = (k, open) => { state.ccPanels = { ...(state.ccPanels || {}), [k]: open }; };
+
+        // ── mini goal next to the tabs ──
+        function goalMiniHTML() {
+            const year = new Date().getFullYear(), g = (state.goals || {})[year], s = goalStats(year);
+            if (!g || !g.target) return `<button class="cc-goal" onclick="setYearGoal(${year})"><span class="cc-ring"><span>🎯</span></span><span><b>${year} ${t2('taumuʻa', 'goal')}</b><br>${s.baptized} ${t2('papitaiso', 'baptized')} · ${t2('', 'set a goal')}</span></button>`;
+            const pct = Math.min(100, Math.round(s.baptized / g.target * 100)), pd = Math.max(0, Math.min(100 - pct, Math.round(s.dateSet / g.target * 100)));
+            const left = Math.max(0, g.target - s.baptized);
+            return `<button class="cc-goal" onclick="setViewMode('charts')" title="${t2('', 'Open the Dashboard')}">
+                <span class="cc-ring" style="background:conic-gradient(var(--ss-gold) 0 ${pct}%, var(--cc-date) ${pct}% ${pct + pd}%, var(--cc-track) ${pct + pd}% 100%);"><span>${s.baptized}/${g.target}</span></span>
+                <span><b>${year} ${t2('taumuʻa', 'goal')} · ${s.baptized} ${t2('papitaiso', 'baptized')}</b><br>${s.dateSet} ${t2('ʻaho kuo fokotuʻu', 'date set')} · ${left ? left + ' ' + t2('toe', 'to go') : '🎉 ' + t2('kuo aʻusia', 'reached')}</span>
+            </button>`;
+        }
+
+        // ── Your turn ──
+        function ccRole() {
+            const r = ccGet('f5_rlRole');
+            if (wmlUnlocked()) return ['inoke', 'loa', 'rsPres', 'eqPres', 'jamie', 'alfred'].includes(r) ? r : '';
+            if (leaderUnlocked()) return ['jamie', 'alfred'].includes(r) ? r : '';
+            return '';
+        }
+        function ccRolePicker(role) {
+            const opts = (wmlUnlocked() ? CC_ROLES : CC_ROLES.filter(([k]) => k === 'jamie' || k === 'alfred'));
+            return `<select class="cc-rolepick" aria-label="${t2('', 'Who are you?')}" onchange="ccSetRole(this.value)"><option value="">${t2('', 'Who are you?')}</option>${opts.map(([k, lab]) => `<option value="${k}" ${k === role ? 'selected' : ''}>${esc(rlName(k))} · ${lab}</option>`).join('')}</select>`;
+        }
+        function ccTurn() {
+            const key = rlKey(), w = rlWeek(key), role = ccRole(), now = new Date();
+            const due = k => rlDueLabel(k, key), late = k => now > rlDue(k, key);
+            const dirs = rlDirs().filter(d => !d.chain.wm);
+            const dirFor = stage => dirs.filter(d => { const c = d.chain; const i = RL_CHAIN.findIndex(([k]) => k === stage); return !c[stage] && RL_CHAIN.slice(0, i).every(([k]) => c[k]); });
+            const btn = (label, fn, gold) => `<button class="wk-btn ${gold ? 'gold' : 'cc-ghost'}" onclick="${fn}">${label}</button>`;
+            const T = (kicker, title, sub, btns, done) => ({ kicker, title, sub, btns, done });
+            // not a code holder: ward missionary check-ins
+            if (!leaderUnlocked()) {
+                const m = (state.wardMissionaries || []).find(x => x.id === rlMyId());
+                if (!m) return T(t2('', 'Your turn · ward missionaries'), t2('', 'Check in with your auxiliaries'), `${t2('', 'Due')} ${due('wm')}`, btn('🙋 ' + t2('', 'My check-ins'), "rlOpen('me')", true));
+                const mine = (m.auxes || []).filter(a => RL_ORGS.includes(a)), ci = w.checkins || {};
+                const left = mine.filter(a => !ci[m.id + '__' + rlAuxSlug(a)]);
+                const dirsM = rlDirs().filter(d => d.chain.sec && !d.chain.wm && rlDirTouchesWM(d, m));
+                if (dirsM.length) return T(`${t2('', 'Your turn')} · ${esc(m.name)}`, t2('', 'Share the bishopric’s direction with your auxiliary'), esc(dirsM[0].text), btn('🙋 ' + t2('', 'Open my check-ins'), "rlOpen('me')", true));
+                if (!left.length) return T(`${t2('', 'Your turn')} · ${esc(m.name)}`, '✓ ' + t2('', 'All your check-ins are in'), t2('', 'Thank you! Your secretary will take it from here.'), btn(t2('', 'Review'), "rlOpen('me')"), true);
+                return T(`${t2('', 'Your turn')} · ${esc(m.name)}`, `${t2('', 'Check in with')} ${left.join(' and ')}`, `${t2('', 'Due')} ${due('wm')}${late('wm') ? ' · ⚠️ ' + t2('', 'late') : ''}`, btn('🙋 ' + t2('', 'My check-ins'), "rlOpen('me')", true));
+            }
+            if (!role) return T(t2('', 'Your turn'), t2('', 'Pick who you are to see your next step'), t2('', 'The tracker remembers it on this phone.'), '', false);
+            const nm = rlName(role);
+            if (role === 'jamie' || role === 'alfred') {
+                const lane = role === 'jamie' ? 'rs' : 'eq', s = rlLaneStat(lane, key);
+                const d = dirFor('sec').filter(x => rlDirTouchesLane(x, lane));
+                if (d.length) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, t2('', 'Pass the bishopric’s direction to your ward missionaries'), esc(d[0].text), btn('🗂️ ' + t2('', 'Open my lane'), `state.rlLane='${lane}';rlOpen('sec')`, true));
+                if (s.complete) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, '✓ ' + t2('', 'Your lane is closed'), `${rlAt(s.complete.at)} · ${t2('', 'next')}: ${esc(rlName('loa'))} ${t2('', 'by')} ${due('loa')}`, btn(t2('', 'Review'), `state.rlLane='${lane}';rlOpen('sec')`), true);
+                return T(`${t2('', 'Your turn')} · ${esc(nm)}`, `${t2('', 'Close the')} ${RL_LANES[lane].label} ${t2('', 'lane')}`, `${s.done.length} ${t2('', 'of')} ${s.pairs.length} ${t2('', 'check-ins in')} · ${t2('', 'due')} ${due('sec')}${late('sec') ? ' · ⚠️ ' + t2('', 'late') : ''}`, btn('🗂️ ' + t2('', 'Open my lane'), `state.rlLane='${lane}';rlOpen('sec')`, true));
+            }
+            if (role === 'loa') {
+                const d = dirFor('loa');
+                if (d.length) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, t2('', 'Pass the bishopric’s direction to the secretaries'), esc(d[0].text), btn('➜ ' + t2('', 'Passed it on'), `rlPass('${d[0].id}','loa');render()`, true) + btn(t2('', 'Open'), "rlOpen('lead','bish')"));
+                if (w.loa) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, '✓ ' + t2('', 'You confirmed the tracker'), `${rlAt(w.loa.at)} · ${t2('', 'next')}: ${esc(rlName('inoke'))} ${t2('', 'by')} ${due('inoke')}`, btn(t2('', 'Review'), "rlOpen('lead','loa')"), true);
+                const rs = rlLaneStat('rs', key), eq = rlLaneStat('eq', key);
+                return T(`${t2('', 'Your turn')} · ${esc(nm)}`, t2('', 'Confirm the tracker is current'), `RS ${t2('', 'lane')} ${rs.complete ? '✓' : t2('', 'open')} · EQ ${t2('', 'lane')} ${eq.complete ? '✓' : t2('', 'open')} · ${t2('', 'due')} ${due('loa')}${late('loa') ? ' · ⚠️ ' + t2('', 'late') : ''}`, btn('✅ ' + t2('', 'Open my step'), "rlOpen('lead','loa')", true));
+            }
+            if (role === 'inoke') {
+                const d = dirFor('inoke');
+                const need = ['rs', 'eq'].filter(l => !(w.inoke && w.inoke[l]));
+                if (need.length) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, need.length === 2 ? t2('', 'Send the RS and EQ reports') : `${t2('', 'Send the')} ${need[0].toUpperCase()} ${t2('', 'report')}`, `${t2('', 'Due')} ${due('inoke')}${late('inoke') ? ' · ⚠️ ' + t2('', 'late') : ''} · ${w.loa ? esc(rlFirst('loa')) + ' ' + t2('', 'confirmed') + ' ' + rlAt(w.loa.at) : '⏳ ' + t2('', 'waiting on') + ' ' + esc(rlFirst('loa'))}`,
+                    need.map(l => btn(`📱 ${t2('', 'Send')} ${l.toUpperCase()} ${t2('', 'to')} ${esc(rlFirst(RL_LANES[l].pres))}`, `rlInokeSend('${l}');render()`, true)).join('') + btn(t2('', 'Preview'), "rlOpen('lead','inoke')"));
+                if (d.length) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, t2('', 'Pass the bishopric’s direction to Loa'), esc(d[0].text), btn('➜ ' + t2('', 'Passed it on'), `rlPass('${d[0].id}','inoke');render()`, true));
+                return T(`${t2('', 'Your turn')} · ${esc(nm)}`, '✓ ' + t2('', 'Both reports are sent'), `${t2('', 'next')}: ${t2('', 'the presidents email')} ${esc(rlFirst('exec'))} ${t2('', 'by')} ${due('pres')}`, btn(t2('', 'Review'), "rlOpen('lead','inoke')"), true);
+            }
+            // presidents
+            const lane = role === 'rsPres' ? 'rs' : 'eq';
+            const prevKey = rlPrevKey(wkKeyFor(0)), prevW = rlWeek(prevKey);
+            const gotDir = rlDirs().some(d => d.respondsTo === prevKey) || prevW.bishNone;
+            if (!(w.pres && w.pres[lane])) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, `${t2('', 'Email your report to')} ${esc(rlFirst('exec'))}`, `${t2('', 'Due')} ${due('pres')}${late('pres') ? ' · ⚠️ ' + t2('', 'late') : ''} · ${w.inoke && w.inoke[lane] ? esc(rlFirst('inoke')) + ' ' + t2('', 'sent it') + ' ' + rlAt(w.inoke[lane].at) : '⏳ ' + t2('', 'waiting on') + ' ' + esc(rlFirst('inoke'))}`, btn('✉️ ' + t2('', 'Open my report'), "rlOpen('lead','pres')", true));
+            if (!gotDir) return T(`${t2('', 'Your turn')} · ${esc(nm)}`, t2('', 'Add the bishopric’s direction when it comes'), t2('', 'At ward council, or through ') + esc(rlFirst('exec')), btn('📣 ' + t2('', 'Add direction'), "rlOpen('lead','bish')", true));
+            return T(`${t2('', 'Your turn')} · ${esc(nm)}`, '✓ ' + t2('', 'Your report is in'), `${t2('', 'Emailed')} ${rlAt(w.pres[lane].at)}`, btn(t2('', 'Review'), "rlOpen('lead','pres')"), true);
+        }
+        function yourTurnHTML() {
+            const x = ccTurn(), role = ccRole();
+            return `<section class="cc-turn ${x.done ? 'done' : ''}">
+                <div class="flex items-start justify-between gap-3 flex-wrap">
+                    <div class="cc-tk">${x.kicker}</div>
+                    ${leaderUnlocked() ? ccRolePicker(role) : ''}
+                </div>
+                <div class="cc-tt">${x.title}</div>
+                ${x.sub ? `<div class="cc-ts">${x.sub}</div>` : ''}
+                ${x.btns ? `<div class="flex gap-2 flex-wrap" style="margin-top:12px;">${x.btns}</div>` : ''}
+            </section>`;
+        }
+
+        // ── Needs attention: one list instead of three ──
+        function ccAttention() {
+            const key = wkKeyFor(0), out = [];
+            [['friends', state.friends], ['returning', state.returning]].forEach(([tab, list]) => (list || []).forEach(p => {
+                if (!p.name || p.taskDone) return;
+                const late = fuKind(p) === 'overdue', noDate = !p.nextContactDate, noPlan = !wkItems(p, key).length;
+                if (!late && !noDate && !noPlan) return;
+                out.push({ p, tab, late, noDate, noPlan, lateBy: late ? -daysFromToday(p.nextContactDate) : 0, since: p.lastContactDate ? -daysFromToday(p.lastContactDate) : null });
+            }));
+            return out.sort((a, b) => (b.lateBy - a.lateBy) || ((b.since === null ? 9999 : b.since) - (a.since === null ? 9999 : a.since)));
+        }
+        function needsAttentionHTML() {
+            const all = ccAttention(), f = state.ccFilter || 'all', key = wkKeyFor(0), tISO = todayISO();
+            const n = { all: all.length, late: all.filter(x => x.late).length, noPlan: all.filter(x => x.noPlan).length, noDate: all.filter(x => x.noDate).length };
+            const list = f === 'late' ? all.filter(x => x.late) : f === 'noPlan' ? all.filter(x => x.noPlan) : f === 'noDate' ? all.filter(x => x.noDate) : all;
+            const pill = (k, lab) => n[k] || k === 'all' ? `<button class="cc-pill ${f === k ? 'on' : ''}" onclick="ccFilter('${k}')">${lab} ${n[k]}</button>` : '';
+            return `<section class="cc-card">
+                <div class="flex items-start justify-between gap-3 flex-wrap">
+                    <div><div class="cc-k">🧭 ${t2('', 'Needs attention')}</div><div class="cc-h">${all.length ? `${all.length} ${t2('', all.length === 1 ? 'person is late or not planned yet' : 'people are late or not planned yet')}` : '🙌 ' + t2('', 'Everyone has a plan this week')}</div></div>
+                    <div class="flex gap-1.5 flex-wrap items-center">${pill('all', t2('', 'All'))}${pill('late', t2('Tōmui', 'Late'))}${pill('noPlan', t2('', 'No plan'))}${pill('noDate', t2('', 'No date'))}
+                        <button class="cc-pill" onclick="sendWeeklyFocus()" title="${t2('', 'Send this list to the WhatsApp chat')}">📱 ${t2('', 'Send')}</button></div>
+                </div>
+                <div class="cc-list">${list.map(x => { const p = x.p, open = state.ccOpenId === p.id;
+                    const badge = x.late ? `<span class="cc-late">${x.lateBy} ${t2('', x.lateBy === 1 ? 'day late' : 'days late')}</span>` : x.noDate ? `<span class="cc-warn">${t2('', 'No date set')}</span>` : `<span class="cc-warn">${t2('', 'No plan this week')}</span>`;
+                    return `<div class="cc-row ${open ? 'open' : ''}">
+                        <button class="cc-who" onclick="ccOpen(${JSON.stringify(p.id).replace(/"/g, '&quot;')})" aria-expanded="${open}">
+                            <span class="cc-nm">${esc(p.name)}</span>
+                            <span class="cc-tags"><span class="cc-tag">${x.tab === 'friends' ? '👤 ' + t('Friends') : '💙 ' + t('Returning')}</span>${p.assignedTo ? `<span class="cc-tag">${orgShort(p.assignedTo)}</span>` : `<span class="cc-tag" style="color:var(--ss-red);">⚠️ ${t2('ʻIkai vahe', 'Unassigned')}</span>`}</span>
+                            <span class="cc-sub">${p.poc ? '👤 ' + esc(p.poc) + ' · ' : ''}${x.since === null ? t2('', 'no contact logged yet') : t2('', 'last contact') + ' ' + x.since + ' ' + t2('', x.since === 1 ? 'day ago' : 'days ago')}${x.noPlan && x.late ? ' · ' + t2('', 'no plan this week') : ''}</span>
+                        </button>
+                        <div class="cc-act">${badge}
+                            <button class="wk-btn sm gold" onclick="wkOpenPlan('${p.id}','${x.tab}','${key}','${tISO}')">＋ ${t2('Palani', 'Plan')}</button>
+                            <button class="wk-btn sm" onclick="markContacted_tab('${p.id}','${x.tab}')" title="${t2('', 'Mark contacted today — next follow-up in 7 days')}">✓ ${t2('', 'Contacted')}</button>
+                        </div>
+                        ${open ? `<div class="cc-full">${renderThisWeek(p.id)}</div>` : ''}
+                    </div>`; }).join('')}</div>
+                ${list.length ? `<div class="cc-foot">${t2('', 'Tap a name to open the full card — notes, log an activity, change the date.')}</div>` : ''}
+            </section>`;
+        }
+
+        // ── relay as a checklist (side column) ──
+        function relaySideHTML() {
+            const key = rlKey(), off = state.relayOff || 0, steps = rlSteps(key), open = rlDirs().filter(d => !d.chain.wm);
+            return `<section class="cc-card">
+                <div class="flex items-center justify-between gap-2"><div class="cc-k">🔁 ${t2('', 'Weekly relay')} · ${wkRange(key)}${off ? ' · ' + t2('', 'past week') : ''}</div>
+                    <div class="flex gap-1"><button class="cc-pill" onclick="rlShift(-1)" aria-label="${t2('', 'Earlier week')}">‹</button>${off ? `<button class="cc-pill" onclick="rlShift(0)">${t2('', 'This week')} ›</button>` : ''}</div></div>
+                <div class="cc-steps">${steps.map((s, i) => `<button class="cc-step" onclick="rlOpenStep('${s.k}')">
+                    <span class="rl-n ${s.done ? 'done' : s.late ? 'late' : ''}">${s.done ? '✓' : i + 1}</span>
+                    <span class="min-w-0"><span class="cc-sw">${esc(s.who)} <span class="cc-sx">· ${esc(s.what)}</span></span><span class="cc-sd ${s.done ? 'ok' : s.late ? 'bad' : ''}">${s.done ? (s.at ? rlAt(s.at) : t2('', 'done')) : s.late ? '⚠️ ' + t2('', 'late · was due ') + s.due : t2('', 'due ') + s.due}</span></span>
+                </button>`).join('')}</div>
+                ${open.length ? `<div class="rl-dirs" style="margin-top:8px;" onclick="rlOpen('lead','bish')"><div class="rl-dh">📣 ${t2('', 'Direction on its way down')} · ${open.length}</div>${open.slice(0, 2).map(d => `<div class="rl-dl">• ${esc(d.text)} <span>— ${esc(rlChainLabel(d))}</span></div>`).join('')}</div>` : ''}
+                <div class="flex gap-1.5 flex-wrap" style="margin-top:10px;">
+                    <button class="wk-btn sm" onclick="rlOpen('me')">🙋 ${t2('', 'My check-ins')}</button>
+                    <button class="wk-btn sm" onclick="rlOpen('sec')">🗂️ ${t2('', 'Secretary lanes')}</button>
+                    <button class="wk-btn sm" onclick="rlOpen('lead')">🔐 ${t2('', 'All leader steps')}</button>
+                </div>
+            </section>`;
+        }
+
+        // ── needs follow-up ──
+        function ccFollowUps() {
+            const key = rlKey(), w = rlWeek(key), now = new Date(), out = [];
+            const nudge = (k, text) => `rlWA('${k}', ${JSON.stringify(text).replace(/"/g, '&quot;')})`;
+            ['rs', 'eq'].forEach(lane => {
+                const s = rlLaneStat(lane, key); if (s.complete) return;
+                const byM = {}; s.pairs.filter(p => !s.ci[p.id]).forEach(p => { (byM[p.m.id] = byM[p.m.id] || { m: p.m, a: [] }).a.push(p.aux); });
+                Object.values(byM).forEach(({ m, a }) => out.push({ t: `${esc(m.name)} ${t2('', 'hasn’t checked in with')} ${a.map(esc).join(' & ')}`, b: '📱 ' + t2('', 'Remind'), fn: `rlRemind('${m.id}','${lane}')`, hot: now > rlDue('wm', key) }));
+                const un = rlUncovered(lane); if (un.length) out.push({ t: `${un.map(esc).join(' & ')} ${t2('', un.length === 1 ? 'has no ward missionary' : 'have no ward missionary')}`, b: t2('', 'Assign'), fn: "openLeadership();setLeaderView('missionaries')" });
+            });
+            const sDue = (k, done, who, phoneKey, what) => { if (!done && now > rlDue(k, key)) out.push({ t: `${esc(who)} — ${what} ${t2('', 'was due')} ${rlDueLabel(k, key)}`, b: '📱 ' + t2('', 'Nudge'), fn: nudge(phoneKey, `Hi ${firstName(who)}! 🐑 Gentle reminder: ${what} for the week of ${wkRange(key)} was due ${rlDueLabel(k, key)}. ${rlLink()}`), hot: true }); };
+            sDue('sec', (w.lanes || {}).rs, rlName('jamie'), 'jamie', t2('', 'the RS lane'));
+            if (!(w.lanes || {}).eq && now > rlDue('sec', key)) out.push({ t: `${esc(rlName('alfred'))} — ${t2('', 'the EQ lane was due')} ${rlDueLabel('sec', key)}`, b: '📱 ' + t2('', 'Nudge'), fn: nudge('alfred', `Hi ${rlFirst('alfred')}! 🐑 Gentle reminder: the EQ lane for the week of ${wkRange(key)} was due ${rlDueLabel('sec', key)}. ${rlLink()}`), hot: true });
+            sDue('loa', w.loa, rlName('loa'), 'loa', t2('', 'confirming the tracker'));
+            ['rs', 'eq'].forEach(l => sDue('inoke', w.inoke && w.inoke[l], rlName('inoke'), 'inoke', `${t2('', 'the')} ${l.toUpperCase()} ${t2('', 'report')}`));
+            ['rs', 'eq'].forEach(l => sDue('pres', w.pres && w.pres[l], rlName(RL_LANES[l].pres), RL_LANES[l].pres, `${t2('', 'the email to')} ${rlFirst('exec')}`));
+            rlDirs().filter(d => !d.chain.wm).forEach(d => {
+                const c = d.chain, idx = RL_CHAIN.findIndex(([k]) => !c[k]); if (idx < 0) return;
+                const last = idx ? (c[RL_CHAIN[idx - 1][0]] || {}).at : d.at; if (!last || Date.now() - last < 2 * 86400000) return;
+                const k = RL_CHAIN[idx][0], days = Math.floor((Date.now() - last) / 86400000);
+                const who = k === 'sec' ? t2('', 'the secretary') : k === 'wm' ? t2('', 'the ward missionary') : rlFirst(k);
+                out.push({ t: `“${esc(d.text.length > 60 ? d.text.slice(0, 57) + '…' : d.text)}” ${t2('', 'is waiting on')} ${esc(who)} · ${days} ${t2('', 'days')}`, b: '📱 ' + t2('', 'Nudge'), fn: k === 'inoke' || k === 'loa' ? nudge(k, `🐑 Bishopric direction still waiting to be passed on: ${d.text}\n${rlLink()}`) : "rlOpen('lead','bish')", hot: true });
+            });
+            return out.sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
+        }
+        function followUpHTML() {
+            const f = ccFollowUps();
+            return `<section class="cc-card">
+                <div class="cc-k">🔔 ${t2('', 'Needs follow-up')} · ${f.length}</div>
+                ${f.length ? `<div class="cc-fl">${f.slice(0, 6).map(x => `<div class="cc-fr ${x.hot ? 'hot' : ''}"><span>${x.t}</span><button class="wk-btn sm" onclick="${x.fn}">${x.b}</button></div>`).join('')}${f.length > 6 ? `<div class="cc-foot">${t2('', 'and')} ${f.length - 6} ${t2('', 'more')}</div>` : ''}</div>`
+                : `<div class="cc-foot" style="margin-top:6px;">✓ ${t2('', 'Nothing to chase right now.')}</div>`}
+            </section>`;
+        }
+
+        // ── sent this week ──
+        function ccSent(key) {
+            const w = rlWeek(key), ev = [], a = parseLocalDate(key).getTime(), b = a + 7 * 86400000;
+            const ci = Object.values(w.checkins || {});
+            if (ci.length) ev.push({ at: Math.max(...ci.map(x => x.at || 0)), t: `${ci.length} ${t2('', ci.length === 1 ? 'check-in from the ward missionaries' : 'check-ins from the ward missionaries')}` });
+            ['rs', 'eq'].forEach(l => { const c = (w.lanes || {})[l]; if (c) ev.push({ at: c.at, t: `${esc(rlFirst(RL_LANES[l].sec))} ${t2('', 'closed the')} ${l.toUpperCase()} ${t2('', 'lane')} → ${esc(rlFirst('loa'))}` }); });
+            if (w.loa) ev.push({ at: w.loa.at, t: `${esc(rlFirst('loa'))} → ${esc(rlFirst('inoke'))}: ${t2('', 'tracker is current')}` });
+            ['rs', 'eq'].forEach(l => { const c = w.inoke && w.inoke[l]; if (c) ev.push({ at: c.at, t: `${l.toUpperCase()} ${t2('', 'report')} → ${esc(rlFirst(RL_LANES[l].pres))}` }); });
+            ['rs', 'eq'].forEach(l => { const c = w.pres && w.pres[l]; if (c) ev.push({ at: c.at, t: `${esc(rlFirst(RL_LANES[l].pres))} ${t2('', 'emailed')} ${esc(rlFirst('exec'))}` }); });
+            rlDirs().forEach(d => {
+                if (d.at >= a && d.at < b) ev.push({ at: d.at, t: `📣 ${t2('', 'Direction added')}: ${esc(d.text.length > 40 ? d.text.slice(0, 37) + '…' : d.text)}` });
+                RL_CHAIN.forEach(([k, lab]) => { const c = d.chain[k]; if (c && c.at >= a && c.at < b) ev.push({ at: c.at, t: `📣 ${k === 'wm' ? t2('', 'Direction shared with the auxiliary') : esc(k === 'sec' ? t2('', 'Secretary') : rlFirst(k)) + ' ' + t2('', 'passed the direction on')}` }); });
+            });
+            if (w.bishNone) ev.push({ at: w.bishNone.at, t: t2('', 'Bishopric: no new direction') });
+            return ev.filter(x => x.at).sort((x, y) => x.at - y.at);
+        }
+        function sentLogHTML() {
+            const key = rlKey(), ev = ccSent(key);
+            return `<section class="cc-card">
+                <div class="flex items-center justify-between gap-2"><div class="cc-k">📨 ${t2('', 'Sent this week')}</div><button class="cc-link" onclick="rlShift(-1)">${t2('', 'Earlier weeks')}</button></div>
+                ${ev.length ? `<div class="cc-log">${ev.map(x => `<div><span>${x.t}</span><b>${rlAt(x.at)}</b></div>`).join('')}</div>` : `<div class="cc-foot" style="margin-top:6px;">${t2('', 'Nothing sent yet this week.')}</div>`}
+            </section>`;
+        }
+
+        // ── referrals, lessons, sharing — tucked into small panels that open ──
+        function ccPanelsHTML() {
+            const P = state.ccPanels || {};
+            const refs = Object.values(state.referrals || {}).filter(r => (r.status || 'new') === 'new').length;
+            const yr = new Date().getFullYear(), mo = new Date().getMonth();
+            const lessons = Object.values(state.ftLessons || {}).filter(l => { const d = parseLocalDate(l.date || ''); return d.getFullYear() === yr && d.getMonth() === mo; }).length;
+            const wk = wkKeyFor(0), exp = (state.experiences || []).filter(e => (e.date || '') >= wk).length;
+            const panel = (k, title, meta, body) => `<details class="cc-panel" ${P[k] ? 'open' : ''} ontoggle="ccToggle('${k}', this.open)"><summary><span>${title}</span><span class="cc-pm">${meta}</span></summary><div class="cc-pb">${body}</div></details>`;
+            return panel('ref', '📥 ' + t2('', 'Referrals'), refs ? `<b style="color:var(--ss-red);">${refs} ${t2('', 'new')}</b>` : t2('', 'none new'), referralInboxHTML() || `<div class="cc-foot">${t2('', 'No referrals yet.')} <button class="cc-link" onclick="openReferral()">＋ ${t2('', 'Refer a friend')}</button></div>`)
+                + panel('les', '👔 ' + t2('', 'Lessons with the missionaries'), `${lessons} ${t2('', 'this month')}`, lessonsPanelHTML())
+                + panel('exp', '✨ ' + t2('', 'Share an experience'), `${exp} ${t2('', 'this week')}`, experiencesPanelHTML());
+        }
+
+        function commandCenterHTML(filter) {
+            return `<div class="cc-grid">
+                <div class="cc-main">${yourTurnHTML()}${needsAttentionHTML()}${weekPlanSectionHTML(filter)}</div>
+                <aside class="cc-side">${relaySideHTML()}${followUpHTML()}${sentLogHTML()}${ccPanelsHTML()}</aside>
+            </div>`;
+        }
+
+        window.rlWA = rlWA;
         // Deep-link routing: a shared link like …/#promise opens that tab.
         const HASH_VIEWS = { leadership:'leadership', huddle:'leadership', tracker:'tracker', friends:'tracker', thisweek:'thisweek', actionboard:'actionboard', board:'actionboard', charts:'charts', kpi:'charts', dashboard:'charts', events:'events', calendar:'events', challenges:'challenges', invite:'invite', promise:'promise', '21day':'promise', bom:'bomchallenge', bomchallenge:'bomchallenge', covenant:'covenant', covenantpath:'covenant', checkin:'checkin', readingcheckin:'checkin' };
         function applyHashView(){
